@@ -1,6 +1,6 @@
 {
   "name": "ui-library-t1",
-  "version": "0.0.14",
+  "version": "0.0.15",
   "type": "module",
   "main": "./dist/ui-library-t1.es.js",
   "module": "./dist/ui-library-t1.es.js",

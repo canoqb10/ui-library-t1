@@ -78,6 +78,7 @@ export declare interface InputProps extends InputHTMLAttributes<HTMLInputElement
     rounded?: boolean;
     ref?: Ref<HTMLInputElement>;
     value?: string;
+    full?: boolean;
 }
 
 export declare const Modal: FC<ModalProps>;

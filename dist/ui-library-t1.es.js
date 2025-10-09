@@ -18,8 +18,8 @@ function Ue() {
     var c = null;
     if (i !== void 0 && (c = "" + i), n.key !== void 0 && (c = "" + n.key), "key" in n) {
       i = {};
-      for (var f in n)
-        f !== "key" && (i[f] = n[f]);
+      for (var p in n)
+        p !== "key" && (i[p] = n[p]);
     } else i = n;
     return n = i.ref, {
       $$typeof: e,
@@ -67,21 +67,21 @@ function Be() {
         switch (typeof t.tag == "number" && console.error(
           "Received an unexpected object in getComponentNameFromType(). This is likely a bug in React. Please file an issue."
         ), t.$$typeof) {
-          case A:
+          case _:
             return "Portal";
           case F:
             return t.displayName || "Context";
           case U:
             return (t._context.displayName || "Context") + ".Consumer";
           case L:
-            var p = t.render;
-            return t = t.displayName, t || (t = p.displayName || p.name || "", t = t !== "" ? "ForwardRef(" + t + ")" : "ForwardRef"), t;
+            var f = t.render;
+            return t = t.displayName, t || (t = f.displayName || f.name || "", t = t !== "" ? "ForwardRef(" + t + ")" : "ForwardRef"), t;
           case m:
-            return p = t.displayName || null, p !== null ? p : e(t.type) || "Memo";
+            return f = t.displayName || null, f !== null ? f : e(t.type) || "Memo";
           case N:
-            p = t._payload, t = t._init;
+            f = t._payload, t = t._init;
             try {
-              return e(t(p));
+              return e(t(f));
             } catch {
             }
         }
@@ -93,15 +93,15 @@ function Be() {
     function r(t) {
       try {
         s(t);
-        var p = !1;
+        var f = !1;
       } catch {
-        p = !0;
+        f = !0;
       }
-      if (p) {
-        p = console;
-        var h = p.error, w = typeof Symbol == "function" && Symbol.toStringTag && t[Symbol.toStringTag] || t.constructor.name || "Object";
+      if (f) {
+        f = console;
+        var h = f.error, w = typeof Symbol == "function" && Symbol.toStringTag && t[Symbol.toStringTag] || t.constructor.name || "Object";
         return h.call(
-          p,
+          f,
           "The provided key is an unsupported type %s. This value must be coerced to a string before using it here.",
           w
         ), s(t);
@@ -112,8 +112,8 @@ function Be() {
       if (typeof t == "object" && t !== null && t.$$typeof === N)
         return "<...>";
       try {
-        var p = e(t);
-        return p ? "<" + p + ">" : "<...>";
+        var f = e(t);
+        return f ? "<" + f + ">" : "<...>";
       } catch {
         return "<...>";
       }
@@ -127,16 +127,16 @@ function Be() {
     }
     function c(t) {
       if (K.call(t, "key")) {
-        var p = Object.getOwnPropertyDescriptor(t, "key").get;
-        if (p && p.isReactWarning) return !1;
+        var f = Object.getOwnPropertyDescriptor(t, "key").get;
+        if (f && f.isReactWarning) return !1;
       }
       return t.key !== void 0;
     }
-    function f(t, p) {
+    function p(t, f) {
       function h() {
         T || (T = !0, console.error(
           "%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)",
-          p
+          f
         ));
       }
       h.isReactWarning = !0, Object.defineProperty(t, "key", {
@@ -150,12 +150,12 @@ function Be() {
         "Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release."
       )), t = this.props.ref, t !== void 0 ? t : null;
     }
-    function v(t, p, h, w, I, J) {
+    function v(t, f, h, w, I, J) {
       var x = h.ref;
       return t = {
-        $$typeof: j,
+        $$typeof: R,
         type: t,
-        key: p,
+        key: f,
         props: h,
         _owner: w
       }, (x !== void 0 ? x : null) !== null ? Object.defineProperty(t, "ref", {
@@ -183,8 +183,8 @@ function Be() {
         value: J
       }), Object.freeze && (Object.freeze(t.props), Object.freeze(t)), t;
     }
-    function y(t, p, h, w, I, J) {
-      var x = p.children;
+    function y(t, f, h, w, I, J) {
+      var x = f.children;
       if (x !== void 0)
         if (w)
           if (ee(x)) {
@@ -196,9 +196,9 @@ function Be() {
               "React.jsx: Static children should always be an array. You are likely explicitly calling React.jsxs or React.jsxDEV. Use the Babel transform instead."
             );
         else k(x);
-      if (K.call(p, "key")) {
+      if (K.call(f, "key")) {
         x = e(t);
-        var G = Object.keys(p).filter(function(H) {
+        var G = Object.keys(f).filter(function(H) {
           return H !== "key";
         });
         w = 0 < G.length ? "{key: someKey, " + G.join(": ..., ") + ": ...}" : "{key: someKey}", te[x + w] || (G = 0 < G.length ? "{" + G.join(": ..., ") + ": ...}" : "{}", console.error(
@@ -214,12 +214,12 @@ React keys must be passed directly to JSX without using spread:
           x
         ), te[x + w] = !0);
       }
-      if (x = null, h !== void 0 && (r(h), x = "" + h), c(p) && (r(p.key), x = "" + p.key), "key" in p) {
+      if (x = null, h !== void 0 && (r(h), x = "" + h), c(f) && (r(f.key), x = "" + f.key), "key" in f) {
         h = {};
-        for (var W in p)
-          W !== "key" && (h[W] = p[W]);
-      } else h = p;
-      return x && f(
+        for (var W in f)
+          W !== "key" && (h[W] = f[W]);
+      } else h = f;
+      return x && p(
         h,
         typeof t == "function" ? t.displayName || t.name || "Unknown" : t
       ), v(
@@ -232,38 +232,38 @@ React keys must be passed directly to JSX without using spread:
       );
     }
     function k(t) {
-      R(t) ? t._store && (t._store.validated = 1) : typeof t == "object" && t !== null && t.$$typeof === N && (t._payload.status === "fulfilled" ? R(t._payload.value) && t._payload.value._store && (t._payload.value._store.validated = 1) : t._store && (t._store.validated = 1));
+      j(t) ? t._store && (t._store.validated = 1) : typeof t == "object" && t !== null && t.$$typeof === N && (t._payload.status === "fulfilled" ? j(t._payload.value) && t._payload.value._store && (t._payload.value._store.validated = 1) : t._store && (t._store.validated = 1));
     }
-    function R(t) {
-      return typeof t == "object" && t !== null && t.$$typeof === j;
+    function j(t) {
+      return typeof t == "object" && t !== null && t.$$typeof === R;
     }
-    var _ = We, j = Symbol.for("react.transitional.element"), A = Symbol.for("react.portal"), C = Symbol.for("react.fragment"), M = Symbol.for("react.strict_mode"), q = Symbol.for("react.profiler"), U = Symbol.for("react.consumer"), F = Symbol.for("react.context"), L = Symbol.for("react.forward_ref"), O = Symbol.for("react.suspense"), B = Symbol.for("react.suspense_list"), m = Symbol.for("react.memo"), N = Symbol.for("react.lazy"), ae = Symbol.for("react.activity"), le = Symbol.for("react.client.reference"), $ = _.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, K = Object.prototype.hasOwnProperty, ee = Array.isArray, z = console.createTask ? console.createTask : function() {
+    var A = We, R = Symbol.for("react.transitional.element"), _ = Symbol.for("react.portal"), C = Symbol.for("react.fragment"), M = Symbol.for("react.strict_mode"), q = Symbol.for("react.profiler"), U = Symbol.for("react.consumer"), F = Symbol.for("react.context"), L = Symbol.for("react.forward_ref"), O = Symbol.for("react.suspense"), B = Symbol.for("react.suspense_list"), m = Symbol.for("react.memo"), N = Symbol.for("react.lazy"), ae = Symbol.for("react.activity"), le = Symbol.for("react.client.reference"), $ = A.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, K = Object.prototype.hasOwnProperty, ee = Array.isArray, z = console.createTask ? console.createTask : function() {
       return null;
     };
-    _ = {
+    A = {
       react_stack_bottom_frame: function(t) {
         return t();
       }
     };
-    var T, P = {}, d = _.react_stack_bottom_frame.bind(
-      _,
+    var T, P = {}, d = A.react_stack_bottom_frame.bind(
+      A,
       i
     )(), re = z(o(i)), te = {};
-    se.Fragment = C, se.jsx = function(t, p, h) {
+    se.Fragment = C, se.jsx = function(t, f, h) {
       var w = 1e4 > $.recentlyCreatedOwnerStacks++;
       return y(
         t,
-        p,
+        f,
         h,
         !1,
         w ? Error("react-stack-top-frame") : d,
         w ? z(o(t)) : re
       );
-    }, se.jsxs = function(t, p, h) {
+    }, se.jsxs = function(t, f, h) {
       var w = 1e4 > $.recentlyCreatedOwnerStacks++;
       return y(
         t,
-        p,
+        f,
         h,
         !0,
         w ? Error("react-stack-top-frame") : d,
@@ -296,26 +296,26 @@ const je = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, Ee = me, q
   const { variants: n, defaultVariants: i } = s, c = Object.keys(n).map((v) => {
     const y = r?.[v], k = i?.[v];
     if (y === null) return null;
-    const R = je(y) || je(k);
-    return n[v][R];
-  }), f = r && Object.entries(r).reduce((v, y) => {
-    let [k, R] = y;
-    return R === void 0 || (v[k] = R), v;
+    const j = je(y) || je(k);
+    return n[v][j];
+  }), p = r && Object.entries(r).reduce((v, y) => {
+    let [k, j] = y;
+    return j === void 0 || (v[k] = j), v;
   }, {}), u = s == null || (o = s.compoundVariants) === null || o === void 0 ? void 0 : o.reduce((v, y) => {
-    let { class: k, className: R, ..._ } = y;
-    return Object.entries(_).every((j) => {
-      let [A, C] = j;
+    let { class: k, className: j, ...A } = y;
+    return Object.entries(A).every((R) => {
+      let [_, C] = R;
       return Array.isArray(C) ? C.includes({
         ...i,
-        ...f
-      }[A]) : {
+        ...p
+      }[_]) : {
         ...i,
-        ...f
-      }[A] === C;
+        ...p
+      }[_] === C;
     }) ? [
       ...v,
       k,
-      R
+      j
     ] : v;
   }, []);
   return Ee(e, c, u, r?.class, r?.className);
@@ -326,12 +326,12 @@ const je = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, Ee = me, q
   } = e;
   return {
     getClassGroupId: (c) => {
-      const f = c.split(ve);
-      return f[0] === "" && f.length !== 1 && f.shift(), ze(f, s) || He(c);
+      const p = c.split(ve);
+      return p[0] === "" && p.length !== 1 && p.shift(), ze(p, s) || He(c);
     },
-    getConflictingClassGroupIds: (c, f) => {
+    getConflictingClassGroupIds: (c, p) => {
       const u = r[c] || [];
-      return f && o[c] ? [...u, ...o[c]] : u;
+      return p && o[c] ? [...u, ...o[c]] : u;
     }
   };
 }, ze = (e, s) => {
@@ -424,27 +424,27 @@ const je = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, Ee = me, q
   } = e;
   let o = (n) => {
     const i = [];
-    let c = 0, f = 0, u = 0, v;
-    for (let j = 0; j < n.length; j++) {
-      let A = n[j];
-      if (c === 0 && f === 0) {
-        if (A === xe) {
-          i.push(n.slice(u, j)), u = j + Ke;
+    let c = 0, p = 0, u = 0, v;
+    for (let R = 0; R < n.length; R++) {
+      let _ = n[R];
+      if (c === 0 && p === 0) {
+        if (_ === xe) {
+          i.push(n.slice(u, R)), u = R + Ke;
           continue;
         }
-        if (A === "/") {
-          v = j;
+        if (_ === "/") {
+          v = R;
           continue;
         }
       }
-      A === "[" ? c++ : A === "]" ? c-- : A === "(" ? f++ : A === ")" && f--;
+      _ === "[" ? c++ : _ === "]" ? c-- : _ === "(" ? p++ : _ === ")" && p--;
     }
-    const y = i.length === 0 ? n : n.substring(u), k = rr(y), R = k !== y, _ = v && v > u ? v - u : void 0;
+    const y = i.length === 0 ? n : n.substring(u), k = rr(y), j = k !== y, A = v && v > u ? v - u : void 0;
     return {
       modifiers: i,
-      hasImportantModifier: R,
+      hasImportantModifier: j,
       baseClassName: k,
-      maybePostfixModifierPosition: _
+      maybePostfixModifierPosition: A
     };
   };
   if (s) {
@@ -487,33 +487,33 @@ const je = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, Ee = me, q
     getClassGroupId: o,
     getConflictingClassGroupIds: n,
     sortModifiers: i
-  } = s, c = [], f = e.trim().split(sr);
+  } = s, c = [], p = e.trim().split(sr);
   let u = "";
-  for (let v = f.length - 1; v >= 0; v -= 1) {
-    const y = f[v], {
+  for (let v = p.length - 1; v >= 0; v -= 1) {
+    const y = p[v], {
       isExternal: k,
-      modifiers: R,
-      hasImportantModifier: _,
-      baseClassName: j,
-      maybePostfixModifierPosition: A
+      modifiers: j,
+      hasImportantModifier: A,
+      baseClassName: R,
+      maybePostfixModifierPosition: _
     } = r(y);
     if (k) {
       u = y + (u.length > 0 ? " " + u : u);
       continue;
     }
-    let C = !!A, M = o(C ? j.substring(0, A) : j);
+    let C = !!_, M = o(C ? R.substring(0, _) : R);
     if (!M) {
       if (!C) {
         u = y + (u.length > 0 ? " " + u : u);
         continue;
       }
-      if (M = o(j), !M) {
+      if (M = o(R), !M) {
         u = y + (u.length > 0 ? " " + u : u);
         continue;
       }
       C = !1;
     }
-    const q = i(R).join(":"), U = _ ? q + he : q, F = U + M;
+    const q = i(j).join(":"), U = A ? q + he : q, F = U + M;
     if (c.includes(F))
       continue;
     c.push(F);
@@ -544,9 +544,9 @@ function lr(e, ...s) {
   let r, o, n, i = c;
   function c(u) {
     const v = s.reduce((y, k) => k(y), e());
-    return r = or(v), o = r.cache.get, n = r.cache.set, i = f, f(u);
+    return r = or(v), o = r.cache.get, n = r.cache.set, i = p, p(u);
   }
-  function f(u) {
+  function p(u) {
     const v = o(u);
     if (v)
       return v;
@@ -572,7 +572,7 @@ const E = (e) => {
   const o = Oe.exec(e);
   return o ? o[1] ? s(o[1]) : r : !1;
 }, Ge = (e) => e === "position" || e === "percentage", Ve = (e) => e === "image" || e === "url", Fe = (e) => e === "length" || e === "size" || e === "bg-size", Le = (e) => e === "length", jr = (e) => e === "number", Er = (e) => e === "family-name", $e = (e) => e === "shadow", _r = () => {
-  const e = E("color"), s = E("font"), r = E("text"), o = E("font-weight"), n = E("tracking"), i = E("leading"), c = E("breakpoint"), f = E("container"), u = E("spacing"), v = E("radius"), y = E("shadow"), k = E("inset-shadow"), R = E("text-shadow"), _ = E("drop-shadow"), j = E("blur"), A = E("perspective"), C = E("aspect"), M = E("ease"), q = E("animate"), U = () => ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"], F = () => [
+  const e = E("color"), s = E("font"), r = E("text"), o = E("font-weight"), n = E("tracking"), i = E("leading"), c = E("breakpoint"), p = E("container"), u = E("spacing"), v = E("radius"), y = E("shadow"), k = E("inset-shadow"), j = E("text-shadow"), A = E("drop-shadow"), R = E("blur"), _ = E("perspective"), C = E("aspect"), M = E("ease"), q = E("animate"), U = () => ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"], F = () => [
     "center",
     "top",
     "bottom",
@@ -598,7 +598,7 @@ const E = (e) => {
     repeat: ["", "x", "y", "space", "round"]
   }], t = () => ["auto", "cover", "contain", kr, vr, {
     size: [l, a]
-  }], p = () => [pe, ne, D], h = () => [
+  }], f = () => [pe, ne, D], h = () => [
     // Deprecated since Tailwind CSS v4.0.0
     "",
     "none",
@@ -610,7 +610,7 @@ const E = (e) => {
     // Deprecated since Tailwind CSS v4.0.0
     "",
     "none",
-    j,
+    R,
     l,
     a
   ], W = () => ["none", g, l, a], H = () => ["none", g, l, a], fe = () => [g, l, a], ie = () => [X, "full", ...m()];
@@ -659,7 +659,7 @@ const E = (e) => {
        * @see https://tailwindcss.com/docs/columns
        */
       columns: [{
-        columns: [g, a, l, f]
+        columns: [g, a, l, p]
       }],
       /**
        * Break After
@@ -869,7 +869,7 @@ const E = (e) => {
        * @see https://tailwindcss.com/docs/flex-basis
        */
       basis: [{
-        basis: [X, "full", "auto", f, ...m()]
+        basis: [X, "full", "auto", p, ...m()]
       }],
       /**
        * Flex Direction
@@ -1244,7 +1244,7 @@ const E = (e) => {
        * @see https://tailwindcss.com/docs/width
        */
       w: [{
-        w: [f, "screen", ...P()]
+        w: [p, "screen", ...P()]
       }],
       /**
        * Min-Width
@@ -1252,7 +1252,7 @@ const E = (e) => {
        */
       "min-w": [{
         "min-w": [
-          f,
+          p,
           "screen",
           /** Deprecated. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
           "none",
@@ -1265,7 +1265,7 @@ const E = (e) => {
        */
       "max-w": [{
         "max-w": [
-          f,
+          p,
           "screen",
           "none",
           /** Deprecated since Tailwind CSS v4.0.0. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
@@ -1606,21 +1606,21 @@ const E = (e) => {
        * @see https://tailwindcss.com/docs/gradient-color-stops
        */
       "gradient-from-pos": [{
-        from: p()
+        from: f()
       }],
       /**
        * Gradient Color Stops Via Position
        * @see https://tailwindcss.com/docs/gradient-color-stops
        */
       "gradient-via-pos": [{
-        via: p()
+        via: f()
       }],
       /**
        * Gradient Color Stops To Position
        * @see https://tailwindcss.com/docs/gradient-color-stops
        */
       "gradient-to-pos": [{
-        to: p()
+        to: f()
       }],
       /**
        * Gradient Color Stops From
@@ -2046,7 +2046,7 @@ const E = (e) => {
        * @see https://tailwindcss.com/docs/text-shadow
        */
       "text-shadow": [{
-        "text-shadow": ["none", R, ue, de]
+        "text-shadow": ["none", j, ue, de]
       }],
       /**
        * Text Shadow Color
@@ -2318,7 +2318,7 @@ const E = (e) => {
           // Deprecated since Tailwind CSS v4.0.0
           "",
           "none",
-          _,
+          A,
           ue,
           de
         ]
@@ -2546,7 +2546,7 @@ const E = (e) => {
        * @see https://tailwindcss.com/docs/perspective
        */
       perspective: [{
-        perspective: [A, l, a]
+        perspective: [_, l, a]
       }],
       /**
        * Perspective Origin
@@ -3094,17 +3094,17 @@ const Cr = {
     loading: !1
   }
 }), zr = () => [".".repeat(4)].map((e) => /* @__PURE__ */ b.jsx("span", { className: "animate-ping delay-200", children: e })), Fr = Te(
-  ({ children: e, variant: s, outline: r, className: o, size: n, full: i, rounded: c, disabled: f, leftIcon: u, rightIcon: v, ref: y, loading: k, loadingMessage: R, ..._ }) => /* @__PURE__ */ b.jsxs(
+  ({ children: e, variant: s, outline: r, className: o, size: n, full: i, rounded: c, disabled: p, leftIcon: u, rightIcon: v, ref: y, loading: k, loadingMessage: j, ...A }) => /* @__PURE__ */ b.jsxs(
     "button",
     {
       ref: y,
-      disabled: f || k,
+      disabled: p || k,
       onClick: () => alert("ex"),
-      className: S(Sr({ variant: s, outline: r, className: o, size: n, full: i, rounded: c, disabled: f, loading: k })),
-      ..._,
+      className: S(Sr({ variant: s, outline: r, className: o, size: n, full: i, rounded: c, disabled: p, loading: k })),
+      ...A,
       children: [
         u && !k && /* @__PURE__ */ b.jsx("span", { className: "mr-2 flex items-center", children: u }),
-        k ? R || /* @__PURE__ */ b.jsxs("span", { className: "gap-2", children: [
+        k ? j || /* @__PURE__ */ b.jsxs("span", { className: "gap-2", children: [
           "Loading",
           zr()
         ] }) : e,
@@ -3123,7 +3123,7 @@ const Cr = {
   e
 ] }), Mr = ({ src: e, alt: s = "", className: r }) => /* @__PURE__ */ b.jsx("div", { className: S(r), children: /* @__PURE__ */ b.jsx("img", { src: e, alt: s, className: "w-full object-cover" }) }), Yr = ({ border: e, rounded: s, borderType: r, children: o, className: n, ...i }) => {
   const c = we.toArray(o).some(
-    (f) => Ye(f) && f.type === Mr
+    (p) => Ye(p) && p.type === Mr
   ) && we.toArray(o).length === 1;
   return /* @__PURE__ */ b.jsx("div", { className: S(
     "w-full max-w-md bg-white gap-1 p-7 border-none shadow-md duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-xl",
@@ -3136,35 +3136,35 @@ const Cr = {
     n
   ), ...i, children: o });
 }, Or = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, Ur = Te(
-  ({ type: e, error: s, name: r, success: o, message: n, disabled: i, placeholder: c, rounded: f, label: u, value: v, className: y, ...k }, R) => {
-    const _ = e === "email" ? Or.test(v || "") : !1, j = {
-      "rounded-lg": f,
+  ({ type: e, error: s, name: r, success: o, message: n, disabled: i, placeholder: c, full: p, rounded: u, label: v, value: y, className: k, ...j }, A) => {
+    const R = e === "email" ? Or.test(y || "") : !1, _ = {
+      "rounded-lg": u,
       "!border-gray-600 opacity-75 cursor-not-allowed": i,
       "border-red-500": s,
-      "border-green-500": o || _
+      "border-green-500": o || R
     };
     return /* @__PURE__ */ b.jsxs("div", { className: "flex flex-col items-start gap-1", children: [
-      u && /* @__PURE__ */ b.jsx("label", { htmlFor: r, className: me("ml-1"), children: u }),
+      v && /* @__PURE__ */ b.jsx("label", { htmlFor: r, className: me("ml-1"), children: v }),
       /* @__PURE__ */ b.jsxs("div", { className: "flex flex-row items-center", children: [
         /* @__PURE__ */ b.jsx(
           "input",
           {
-            ref: R,
+            ref: A,
             id: r,
             name: r,
             type: e ?? "text",
             placeholder: c,
             disabled: i,
-            className: S("border-1 py-1 px-4 hover:shadow-md hover:border-blue-500", j, y),
-            ...k
+            className: S("border-1 py-1 px-4 hover:shadow-md hover:border-blue-500 w-full", _, k),
+            ...j
           }
         ),
-        (o || _) && /* @__PURE__ */ b.jsx("span", { className: "text-green-500 ml-2 animate-bounce", children: /* @__PURE__ */ b.jsxs("svg", { xmlns: "http://www.w3.org/2000/svg", width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", className: "icon icon-tabler icons-tabler-outline icon-tabler-check", children: [
+        (o || R) && /* @__PURE__ */ b.jsx("span", { className: "text-green-500 ml-2 animate-bounce", children: /* @__PURE__ */ b.jsxs("svg", { xmlns: "http://www.w3.org/2000/svg", width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", className: "icon icon-tabler icons-tabler-outline icon-tabler-check", children: [
           /* @__PURE__ */ b.jsx("path", { stroke: "none", d: "M0 0h24v24H0z", fill: "none" }),
           /* @__PURE__ */ b.jsx("path", { d: "M5 12l5 5l10 -10" })
         ] }) })
       ] }),
-      n && /* @__PURE__ */ b.jsx("p", { className: me("ml-1", { "text-red-500": s, "text-blue-500": n }), children: _ ? "Invalid email" : n })
+      n && /* @__PURE__ */ b.jsx("p", { className: me("ml-1", { "text-red-500": s, "text-blue-500": n }), children: R ? "Invalid email" : n })
     ] });
   }
 ), Ir = ({ children: e, onClose: s, separator: r, className: o }) => /* @__PURE__ */ b.jsx(b.Fragment, { children: /* @__PURE__ */ b.jsxs("div", { className: S(
@@ -3184,7 +3184,7 @@ const Cr = {
   lg: "max-w-lg"
 }, qr = ({ isOpen: e, onClose: s, header: r, children: o, separator: n = !1, size: i = "md", className: c }) => {
   if (!e) return null;
-  const f = Gr[i];
+  const p = Gr[i];
   return /* @__PURE__ */ b.jsxs("div", { className: "fixed inset-0 z-50 flex items-center justify-center", children: [
     /* @__PURE__ */ b.jsx("div", { className: "absolute inset-0 bg-black/90 contrast-50" }),
     /* @__PURE__ */ b.jsxs(
@@ -3192,7 +3192,7 @@ const Cr = {
       {
         className: S(
           "relative bg-white rounded-lg shadow-lg z-50 w-full",
-          f,
+          p,
           c
         ),
         children: [

@@ -83,7 +83,6 @@ export const Button: FC<ButtonProps> = forwardRef<HTMLButtonElement, ButtonProps
             <button
                 ref={ref}
                 disabled={disabled || loading}
-                onClick={()=>alert('ex')}
                 className={cn(button({  variant, outline, className, size, full, rounded, disabled, loading }))}
                 {...props}
             >

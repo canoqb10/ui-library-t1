@@ -15,12 +15,13 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
     rounded?:boolean;
     ref?: Ref<HTMLInputElement>
     value?: string
+    full?: boolean,
 } 
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const Input:FC<InputProps> = forwardRef<HTMLInputElement, InputProps>(
-    ({ type, error, name, success, message, disabled, placeholder, rounded, label, value, className, ...props }, ref) => {
+    ({ type, error, name, success, message, disabled, placeholder, full, rounded, label, value, className, ...props }, ref) => {
          const validEmail = type === 'email' ? emailRegex.test(value || ''): false;
          const classValues = {
             'rounded-lg': rounded ,
@@ -40,7 +41,7 @@ export const Input:FC<InputProps> = forwardRef<HTMLInputElement, InputProps>(
                         type={type ?? 'text'}
                         placeholder={placeholder}
                         disabled={disabled}
-                        className={cn('border-1 py-1 px-4 hover:shadow-md hover:border-blue-500', classValues, className)}
+                        className={cn('border-1 py-1 px-4 hover:shadow-md hover:border-blue-500 w-full', classValues, className)}
                         {...props}
                     />
                     {

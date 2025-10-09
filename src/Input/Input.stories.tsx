@@ -23,6 +23,22 @@ const meta = {
     disabled: {
         type: 'boolean',
         description: 'Type disabled',
+    },
+    full: {
+      type: 'boolean',
+        description: 'Take all space container',
+    },
+    message: {
+      type: 'string',
+      description: 'helper or error text'
+    },
+    value	: {
+      type: 'string',
+      description: 'current value'
+    },
+    ref	: {
+      type: 'string',
+      description: 'React element ref'
     }
     
  },
@@ -41,6 +57,14 @@ export const WithLabel: Story = {
   args: {
     name: "my-name",
     label: 'hello world'
+  },
+};
+
+export const Full: Story = {
+  args: {
+    name: "my-name",
+    label: 'hello world',
+    full: true,
   },
 };
 

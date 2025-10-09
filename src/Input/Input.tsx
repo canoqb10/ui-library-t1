@@ -31,9 +31,9 @@ export const Input:FC<InputProps> = forwardRef<HTMLInputElement, InputProps>(
         }
 
         return (
-            <div className="flex flex-col items-start gap-1">
+            <div className={clsx('flex flex-col items-start gap-1', { 'w-full': full})}>
                 {label && <label htmlFor={name} className={clsx('ml-1')}>{label}</label>}
-                <div className="flex flex-row items-center">
+                <div className={clsx('flex flex-row items-center', {'w-full': full})}>
                     <input 
                         ref={ref}
                         id={name}
@@ -41,7 +41,7 @@ export const Input:FC<InputProps> = forwardRef<HTMLInputElement, InputProps>(
                         type={type ?? 'text'}
                         placeholder={placeholder}
                         disabled={disabled}
-                        className={cn('border-1 py-1 px-4 hover:shadow-md hover:border-blue-500 w-full', classValues, className)}
+                        className={cn({'w-full': full}, 'border-1 py-1 px-4 hover:shadow-md hover:border-blue-500', classValues, className)}
                         {...props}
                     />
                     {

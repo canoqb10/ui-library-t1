@@ -1,5 +1,5 @@
-import Le from "react";
-var le = { exports: {} }, re = {};
+import We, { forwardRef as Te, Children as we, isValidElement as Ye } from "react";
+var ce = { exports: {} }, oe = {};
 /**
  * @license React
  * react-jsx-runtime.production.js
@@ -9,29 +9,29 @@ var le = { exports: {} }, re = {};
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var xe;
-function $e() {
-  if (xe) return re;
-  xe = 1;
-  var e = Symbol.for("react.transitional.element"), n = Symbol.for("react.fragment");
-  function t(o, i, l) {
+var ye;
+function Ue() {
+  if (ye) return oe;
+  ye = 1;
+  var e = Symbol.for("react.transitional.element"), s = Symbol.for("react.fragment");
+  function r(o, n, i) {
     var c = null;
-    if (l !== void 0 && (c = "" + l), i.key !== void 0 && (c = "" + i.key), "key" in i) {
-      l = {};
-      for (var x in i)
-        x !== "key" && (l[x] = i[x]);
-    } else l = i;
-    return i = l.ref, {
+    if (i !== void 0 && (c = "" + i), n.key !== void 0 && (c = "" + n.key), "key" in n) {
+      i = {};
+      for (var f in n)
+        f !== "key" && (i[f] = n[f]);
+    } else i = n;
+    return n = i.ref, {
       $$typeof: e,
       type: o,
       key: c,
-      ref: i !== void 0 ? i : null,
-      props: l
+      ref: n !== void 0 ? n : null,
+      props: i
     };
   }
-  return re.Fragment = n, re.jsx = t, re.jsxs = t, re;
+  return oe.Fragment = s, oe.jsx = r, oe.jsxs = r, oe;
 }
-var te = {};
+var se = {};
 /**
  * @license React
  * react-jsx-runtime.development.js
@@ -41,359 +41,359 @@ var te = {};
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var ve;
-function Fe() {
-  return ve || (ve = 1, process.env.NODE_ENV !== "production" && (function() {
-    function e(r) {
-      if (r == null) return null;
-      if (typeof r == "function")
-        return r.$$typeof === ae ? null : r.displayName || r.name || null;
-      if (typeof r == "string") return r;
-      switch (r) {
-        case A:
+var ke;
+function Be() {
+  return ke || (ke = 1, process.env.NODE_ENV !== "production" && (function() {
+    function e(t) {
+      if (t == null) return null;
+      if (typeof t == "function")
+        return t.$$typeof === le ? null : t.displayName || t.name || null;
+      if (typeof t == "string") return t;
+      switch (t) {
+        case C:
           return "Fragment";
-        case D:
+        case q:
           return "Profiler";
-        case O:
+        case M:
           return "StrictMode";
-        case j:
+        case O:
           return "Suspense";
-        case Y:
+        case B:
           return "SuspenseList";
-        case se:
+        case ae:
           return "Activity";
       }
-      if (typeof r == "object")
-        switch (typeof r.tag == "number" && console.error(
+      if (typeof t == "object")
+        switch (typeof t.tag == "number" && console.error(
           "Received an unexpected object in getComponentNameFromType(). This is likely a bug in React. Please file an issue."
-        ), r.$$typeof) {
-          case E:
+        ), t.$$typeof) {
+          case A:
             return "Portal";
-          case G:
-            return r.displayName || "Context";
-          case W:
-            return (r._context.displayName || "Context") + ".Consumer";
-          case V:
-            var m = r.render;
-            return r = r.displayName, r || (r = m.displayName || m.name || "", r = r !== "" ? "ForwardRef(" + r + ")" : "ForwardRef"), r;
-          case u:
-            return m = r.displayName || null, m !== null ? m : e(r.type) || "Memo";
-          case S:
-            m = r._payload, r = r._init;
+          case F:
+            return t.displayName || "Context";
+          case U:
+            return (t._context.displayName || "Context") + ".Consumer";
+          case L:
+            var p = t.render;
+            return t = t.displayName, t || (t = p.displayName || p.name || "", t = t !== "" ? "ForwardRef(" + t + ")" : "ForwardRef"), t;
+          case m:
+            return p = t.displayName || null, p !== null ? p : e(t.type) || "Memo";
+          case N:
+            p = t._payload, t = t._init;
             try {
-              return e(r(m));
+              return e(t(p));
             } catch {
             }
         }
       return null;
     }
-    function n(r) {
-      return "" + r;
+    function s(t) {
+      return "" + t;
     }
-    function t(r) {
+    function r(t) {
       try {
-        n(r);
-        var m = !1;
+        s(t);
+        var p = !1;
       } catch {
-        m = !0;
+        p = !0;
       }
-      if (m) {
-        m = console;
-        var b = m.error, h = typeof Symbol == "function" && Symbol.toStringTag && r[Symbol.toStringTag] || r.constructor.name || "Object";
-        return b.call(
-          m,
+      if (p) {
+        p = console;
+        var h = p.error, w = typeof Symbol == "function" && Symbol.toStringTag && t[Symbol.toStringTag] || t.constructor.name || "Object";
+        return h.call(
+          p,
           "The provided key is an unsupported type %s. This value must be coerced to a string before using it here.",
-          h
-        ), n(r);
+          w
+        ), s(t);
       }
     }
-    function o(r) {
-      if (r === A) return "<>";
-      if (typeof r == "object" && r !== null && r.$$typeof === S)
+    function o(t) {
+      if (t === C) return "<>";
+      if (typeof t == "object" && t !== null && t.$$typeof === N)
         return "<...>";
       try {
-        var m = e(r);
-        return m ? "<" + m + ">" : "<...>";
+        var p = e(t);
+        return p ? "<" + p + ">" : "<...>";
       } catch {
         return "<...>";
       }
+    }
+    function n() {
+      var t = $.A;
+      return t === null ? null : t.getOwner();
     }
     function i() {
-      var r = L.A;
-      return r === null ? null : r.getOwner();
-    }
-    function l() {
       return Error("react-stack-top-frame");
     }
-    function c(r) {
-      if (Z.call(r, "key")) {
-        var m = Object.getOwnPropertyDescriptor(r, "key").get;
-        if (m && m.isReactWarning) return !1;
+    function c(t) {
+      if (K.call(t, "key")) {
+        var p = Object.getOwnPropertyDescriptor(t, "key").get;
+        if (p && p.isReactWarning) return !1;
       }
-      return r.key !== void 0;
+      return t.key !== void 0;
     }
-    function x(r, m) {
-      function b() {
-        C || (C = !0, console.error(
+    function f(t, p) {
+      function h() {
+        T || (T = !0, console.error(
           "%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)",
-          m
+          p
         ));
       }
-      b.isReactWarning = !0, Object.defineProperty(r, "key", {
-        get: b,
+      h.isReactWarning = !0, Object.defineProperty(t, "key", {
+        get: h,
         configurable: !0
       });
     }
-    function f() {
-      var r = e(this.type);
-      return z[r] || (z[r] = !0, console.error(
+    function u() {
+      var t = e(this.type);
+      return P[t] || (P[t] = !0, console.error(
         "Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release."
-      )), r = this.props.ref, r !== void 0 ? r : null;
+      )), t = this.props.ref, t !== void 0 ? t : null;
     }
-    function v(r, m, b, h, M, B) {
-      var g = b.ref;
-      return r = {
-        $$typeof: R,
-        type: r,
-        key: m,
-        props: b,
-        _owner: h
-      }, (g !== void 0 ? g : null) !== null ? Object.defineProperty(r, "ref", {
+    function v(t, p, h, w, I, J) {
+      var x = h.ref;
+      return t = {
+        $$typeof: j,
+        type: t,
+        key: p,
+        props: h,
+        _owner: w
+      }, (x !== void 0 ? x : null) !== null ? Object.defineProperty(t, "ref", {
         enumerable: !1,
-        get: f
-      }) : Object.defineProperty(r, "ref", { enumerable: !1, value: null }), r._store = {}, Object.defineProperty(r._store, "validated", {
+        get: u
+      }) : Object.defineProperty(t, "ref", { enumerable: !1, value: null }), t._store = {}, Object.defineProperty(t._store, "validated", {
         configurable: !1,
         enumerable: !1,
         writable: !0,
         value: 0
-      }), Object.defineProperty(r, "_debugInfo", {
+      }), Object.defineProperty(t, "_debugInfo", {
         configurable: !1,
         enumerable: !1,
         writable: !0,
         value: null
-      }), Object.defineProperty(r, "_debugStack", {
+      }), Object.defineProperty(t, "_debugStack", {
         configurable: !1,
         enumerable: !1,
         writable: !0,
-        value: M
-      }), Object.defineProperty(r, "_debugTask", {
+        value: I
+      }), Object.defineProperty(t, "_debugTask", {
         configurable: !1,
         enumerable: !1,
         writable: !0,
-        value: B
-      }), Object.freeze && (Object.freeze(r.props), Object.freeze(r)), r;
+        value: J
+      }), Object.freeze && (Object.freeze(t.props), Object.freeze(t)), t;
     }
-    function y(r, m, b, h, M, B) {
-      var g = m.children;
-      if (g !== void 0)
-        if (h)
-          if (Q(g)) {
-            for (h = 0; h < g.length; h++)
-              w(g[h]);
-            Object.freeze && Object.freeze(g);
+    function y(t, p, h, w, I, J) {
+      var x = p.children;
+      if (x !== void 0)
+        if (w)
+          if (ee(x)) {
+            for (w = 0; w < x.length; w++)
+              k(x[w]);
+            Object.freeze && Object.freeze(x);
           } else
             console.error(
               "React.jsx: Static children should always be an array. You are likely explicitly calling React.jsxs or React.jsxDEV. Use the Babel transform instead."
             );
-        else w(g);
-      if (Z.call(m, "key")) {
-        g = e(r);
-        var N = Object.keys(m).filter(function(q) {
-          return q !== "key";
+        else k(x);
+      if (K.call(p, "key")) {
+        x = e(t);
+        var G = Object.keys(p).filter(function(H) {
+          return H !== "key";
         });
-        h = 0 < N.length ? "{key: someKey, " + N.join(": ..., ") + ": ...}" : "{key: someKey}", ee[g + h] || (N = 0 < N.length ? "{" + N.join(": ..., ") + ": ...}" : "{}", console.error(
+        w = 0 < G.length ? "{key: someKey, " + G.join(": ..., ") + ": ...}" : "{key: someKey}", te[x + w] || (G = 0 < G.length ? "{" + G.join(": ..., ") + ": ...}" : "{}", console.error(
           `A props object containing a "key" prop is being spread into JSX:
   let props = %s;
   <%s {...props} />
 React keys must be passed directly to JSX without using spread:
   let props = %s;
   <%s key={someKey} {...props} />`,
-          h,
-          g,
-          N,
-          g
-        ), ee[g + h] = !0);
+          w,
+          x,
+          G,
+          x
+        ), te[x + w] = !0);
       }
-      if (g = null, b !== void 0 && (t(b), g = "" + b), c(m) && (t(m.key), g = "" + m.key), "key" in m) {
-        b = {};
-        for (var $ in m)
-          $ !== "key" && (b[$] = m[$]);
-      } else b = m;
-      return g && x(
-        b,
-        typeof r == "function" ? r.displayName || r.name || "Unknown" : r
+      if (x = null, h !== void 0 && (r(h), x = "" + h), c(p) && (r(p.key), x = "" + p.key), "key" in p) {
+        h = {};
+        for (var W in p)
+          W !== "key" && (h[W] = p[W]);
+      } else h = p;
+      return x && f(
+        h,
+        typeof t == "function" ? t.displayName || t.name || "Unknown" : t
       ), v(
-        r,
-        g,
-        b,
-        i(),
-        M,
-        B
+        t,
+        x,
+        h,
+        n(),
+        I,
+        J
       );
     }
-    function w(r) {
-      _(r) ? r._store && (r._store.validated = 1) : typeof r == "object" && r !== null && r.$$typeof === S && (r._payload.status === "fulfilled" ? _(r._payload.value) && r._payload.value._store && (r._payload.value._store.validated = 1) : r._store && (r._store.validated = 1));
+    function k(t) {
+      R(t) ? t._store && (t._store.validated = 1) : typeof t == "object" && t !== null && t.$$typeof === N && (t._payload.status === "fulfilled" ? R(t._payload.value) && t._payload.value._store && (t._payload.value._store.validated = 1) : t._store && (t._store.validated = 1));
     }
-    function _(r) {
-      return typeof r == "object" && r !== null && r.$$typeof === R;
+    function R(t) {
+      return typeof t == "object" && t !== null && t.$$typeof === j;
     }
-    var T = Le, R = Symbol.for("react.transitional.element"), E = Symbol.for("react.portal"), A = Symbol.for("react.fragment"), O = Symbol.for("react.strict_mode"), D = Symbol.for("react.profiler"), W = Symbol.for("react.consumer"), G = Symbol.for("react.context"), V = Symbol.for("react.forward_ref"), j = Symbol.for("react.suspense"), Y = Symbol.for("react.suspense_list"), u = Symbol.for("react.memo"), S = Symbol.for("react.lazy"), se = Symbol.for("react.activity"), ae = Symbol.for("react.client.reference"), L = T.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, Z = Object.prototype.hasOwnProperty, Q = Array.isArray, P = console.createTask ? console.createTask : function() {
+    var _ = We, j = Symbol.for("react.transitional.element"), A = Symbol.for("react.portal"), C = Symbol.for("react.fragment"), M = Symbol.for("react.strict_mode"), q = Symbol.for("react.profiler"), U = Symbol.for("react.consumer"), F = Symbol.for("react.context"), L = Symbol.for("react.forward_ref"), O = Symbol.for("react.suspense"), B = Symbol.for("react.suspense_list"), m = Symbol.for("react.memo"), N = Symbol.for("react.lazy"), ae = Symbol.for("react.activity"), le = Symbol.for("react.client.reference"), $ = _.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, K = Object.prototype.hasOwnProperty, ee = Array.isArray, z = console.createTask ? console.createTask : function() {
       return null;
     };
-    T = {
-      react_stack_bottom_frame: function(r) {
-        return r();
+    _ = {
+      react_stack_bottom_frame: function(t) {
+        return t();
       }
     };
-    var C, z = {}, d = T.react_stack_bottom_frame.bind(
-      T,
-      l
-    )(), K = P(o(l)), ee = {};
-    te.Fragment = A, te.jsx = function(r, m, b) {
-      var h = 1e4 > L.recentlyCreatedOwnerStacks++;
+    var T, P = {}, d = _.react_stack_bottom_frame.bind(
+      _,
+      i
+    )(), re = z(o(i)), te = {};
+    se.Fragment = C, se.jsx = function(t, p, h) {
+      var w = 1e4 > $.recentlyCreatedOwnerStacks++;
       return y(
-        r,
-        m,
-        b,
+        t,
+        p,
+        h,
         !1,
-        h ? Error("react-stack-top-frame") : d,
-        h ? P(o(r)) : K
+        w ? Error("react-stack-top-frame") : d,
+        w ? z(o(t)) : re
       );
-    }, te.jsxs = function(r, m, b) {
-      var h = 1e4 > L.recentlyCreatedOwnerStacks++;
+    }, se.jsxs = function(t, p, h) {
+      var w = 1e4 > $.recentlyCreatedOwnerStacks++;
       return y(
-        r,
-        m,
-        b,
+        t,
+        p,
+        h,
         !0,
-        h ? Error("react-stack-top-frame") : d,
-        h ? P(o(r)) : K
+        w ? Error("react-stack-top-frame") : d,
+        w ? z(o(t)) : re
       );
     };
-  })()), te;
+  })()), se;
 }
-var ye;
-function We() {
-  return ye || (ye = 1, process.env.NODE_ENV === "production" ? le.exports = $e() : le.exports = Fe()), le.exports;
+var Re;
+function De() {
+  return Re || (Re = 1, process.env.NODE_ENV === "production" ? ce.exports = Ue() : ce.exports = Be()), ce.exports;
 }
-var ne = We();
+var b = De();
 function Se(e) {
-  var n, t, o = "";
+  var s, r, o = "";
   if (typeof e == "string" || typeof e == "number") o += e;
   else if (typeof e == "object") if (Array.isArray(e)) {
-    var i = e.length;
-    for (n = 0; n < i; n++) e[n] && (t = Se(e[n])) && (o && (o += " "), o += t);
-  } else for (t in e) e[t] && (o && (o += " "), o += t);
+    var n = e.length;
+    for (s = 0; s < n; s++) e[s] && (r = Se(e[s])) && (o && (o += " "), o += r);
+  } else for (r in e) e[r] && (o && (o += " "), o += r);
   return o;
 }
-function Te() {
-  for (var e, n, t = 0, o = "", i = arguments.length; t < i; t++) (e = arguments[t]) && (n = Se(e)) && (o && (o += " "), o += n);
+function me() {
+  for (var e, s, r = 0, o = "", n = arguments.length; r < n; r++) (e = arguments[r]) && (s = Se(e)) && (o && (o += " "), o += s);
   return o;
 }
-const ke = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, we = Te, Ye = (e, n) => (t) => {
+const je = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, Ee = me, qe = (e, s) => (r) => {
   var o;
-  if (n?.variants == null) return we(e, t?.class, t?.className);
-  const { variants: i, defaultVariants: l } = n, c = Object.keys(i).map((v) => {
-    const y = t?.[v], w = l?.[v];
+  if (s?.variants == null) return Ee(e, r?.class, r?.className);
+  const { variants: n, defaultVariants: i } = s, c = Object.keys(n).map((v) => {
+    const y = r?.[v], k = i?.[v];
     if (y === null) return null;
-    const _ = ke(y) || ke(w);
-    return i[v][_];
-  }), x = t && Object.entries(t).reduce((v, y) => {
-    let [w, _] = y;
-    return _ === void 0 || (v[w] = _), v;
-  }, {}), f = n == null || (o = n.compoundVariants) === null || o === void 0 ? void 0 : o.reduce((v, y) => {
-    let { class: w, className: _, ...T } = y;
-    return Object.entries(T).every((R) => {
-      let [E, A] = R;
-      return Array.isArray(A) ? A.includes({
-        ...l,
-        ...x
-      }[E]) : {
-        ...l,
-        ...x
-      }[E] === A;
+    const R = je(y) || je(k);
+    return n[v][R];
+  }), f = r && Object.entries(r).reduce((v, y) => {
+    let [k, R] = y;
+    return R === void 0 || (v[k] = R), v;
+  }, {}), u = s == null || (o = s.compoundVariants) === null || o === void 0 ? void 0 : o.reduce((v, y) => {
+    let { class: k, className: R, ..._ } = y;
+    return Object.entries(_).every((j) => {
+      let [A, C] = j;
+      return Array.isArray(C) ? C.includes({
+        ...i,
+        ...f
+      }[A]) : {
+        ...i,
+        ...f
+      }[A] === C;
     }) ? [
       ...v,
-      w,
-      _
+      k,
+      R
     ] : v;
   }, []);
-  return we(e, c, f, t?.class, t?.className);
-}, he = "-", Ue = (e) => {
-  const n = Be(e), {
-    conflictingClassGroups: t,
+  return Ee(e, c, u, r?.class, r?.className);
+}, ve = "-", Je = (e) => {
+  const s = Xe(e), {
+    conflictingClassGroups: r,
     conflictingClassGroupModifiers: o
   } = e;
   return {
     getClassGroupId: (c) => {
-      const x = c.split(he);
-      return x[0] === "" && x.length !== 1 && x.shift(), Ce(x, n) || De(c);
+      const f = c.split(ve);
+      return f[0] === "" && f.length !== 1 && f.shift(), ze(f, s) || He(c);
     },
-    getConflictingClassGroupIds: (c, x) => {
-      const f = t[c] || [];
-      return x && o[c] ? [...f, ...o[c]] : f;
+    getConflictingClassGroupIds: (c, f) => {
+      const u = r[c] || [];
+      return f && o[c] ? [...u, ...o[c]] : u;
     }
   };
-}, Ce = (e, n) => {
+}, ze = (e, s) => {
   if (e.length === 0)
-    return n.classGroupId;
-  const t = e[0], o = n.nextPart.get(t), i = o ? Ce(e.slice(1), o) : void 0;
-  if (i)
-    return i;
-  if (n.validators.length === 0)
+    return s.classGroupId;
+  const r = e[0], o = s.nextPart.get(r), n = o ? ze(e.slice(1), o) : void 0;
+  if (n)
+    return n;
+  if (s.validators.length === 0)
     return;
-  const l = e.join(he);
-  return n.validators.find(({
+  const i = e.join(ve);
+  return s.validators.find(({
     validator: c
-  }) => c(l))?.classGroupId;
-}, Re = /^\[(.+)\]$/, De = (e) => {
-  if (Re.test(e)) {
-    const n = Re.exec(e)[1], t = n?.substring(0, n.indexOf(":"));
-    if (t)
-      return "arbitrary.." + t;
+  }) => c(i))?.classGroupId;
+}, _e = /^\[(.+)\]$/, He = (e) => {
+  if (_e.test(e)) {
+    const s = _e.exec(e)[1], r = s?.substring(0, s.indexOf(":"));
+    if (r)
+      return "arbitrary.." + r;
   }
-}, Be = (e) => {
+}, Xe = (e) => {
   const {
-    theme: n,
-    classGroups: t
+    theme: s,
+    classGroups: r
   } = e, o = {
     nextPart: /* @__PURE__ */ new Map(),
     validators: []
   };
-  for (const i in t)
-    pe(t[i], o, i, n);
+  for (const n in r)
+    ge(r[n], o, n, s);
   return o;
-}, pe = (e, n, t, o) => {
-  e.forEach((i) => {
-    if (typeof i == "string") {
-      const l = i === "" ? n : Ee(n, i);
-      l.classGroupId = t;
+}, ge = (e, s, r, o) => {
+  e.forEach((n) => {
+    if (typeof n == "string") {
+      const i = n === "" ? s : Ae(s, n);
+      i.classGroupId = r;
       return;
     }
-    if (typeof i == "function") {
-      if (qe(i)) {
-        pe(i(o), n, t, o);
+    if (typeof n == "function") {
+      if (Ze(n)) {
+        ge(n(o), s, r, o);
         return;
       }
-      n.validators.push({
-        validator: i,
-        classGroupId: t
+      s.validators.push({
+        validator: n,
+        classGroupId: r
       });
       return;
     }
-    Object.entries(i).forEach(([l, c]) => {
-      pe(c, Ee(n, l), t, o);
+    Object.entries(n).forEach(([i, c]) => {
+      ge(c, Ae(s, i), r, o);
     });
   });
-}, Ee = (e, n) => {
-  let t = e;
-  return n.split(he).forEach((o) => {
-    t.nextPart.has(o) || t.nextPart.set(o, {
+}, Ae = (e, s) => {
+  let r = e;
+  return s.split(ve).forEach((o) => {
+    r.nextPart.has(o) || r.nextPart.set(o, {
       nextPart: /* @__PURE__ */ new Map(),
       validators: []
-    }), t = t.nextPart.get(o);
-  }), t;
-}, qe = (e) => e.isThemeGetter, Je = (e) => {
+    }), r = r.nextPart.get(o);
+  }), r;
+}, Ze = (e) => e.isThemeGetter, Qe = (e) => {
   if (e < 1)
     return {
       get: () => {
@@ -401,55 +401,55 @@ const ke = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, we = Te, Y
       set: () => {
       }
     };
-  let n = 0, t = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map();
-  const i = (l, c) => {
-    t.set(l, c), n++, n > e && (n = 0, o = t, t = /* @__PURE__ */ new Map());
+  let s = 0, r = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map();
+  const n = (i, c) => {
+    r.set(i, c), s++, s > e && (s = 0, o = r, r = /* @__PURE__ */ new Map());
   };
   return {
-    get(l) {
-      let c = t.get(l);
+    get(i) {
+      let c = r.get(i);
       if (c !== void 0)
         return c;
-      if ((c = o.get(l)) !== void 0)
-        return i(l, c), c;
+      if ((c = o.get(i)) !== void 0)
+        return n(i, c), c;
     },
-    set(l, c) {
-      t.has(l) ? t.set(l, c) : i(l, c);
+    set(i, c) {
+      r.has(i) ? r.set(i, c) : n(i, c);
     }
   };
-}, be = "!", ge = ":", Xe = ge.length, He = (e) => {
+}, he = "!", xe = ":", Ke = xe.length, er = (e) => {
   const {
-    prefix: n,
-    experimentalParseClassName: t
+    prefix: s,
+    experimentalParseClassName: r
   } = e;
-  let o = (i) => {
-    const l = [];
-    let c = 0, x = 0, f = 0, v;
-    for (let R = 0; R < i.length; R++) {
-      let E = i[R];
-      if (c === 0 && x === 0) {
-        if (E === ge) {
-          l.push(i.slice(f, R)), f = R + Xe;
+  let o = (n) => {
+    const i = [];
+    let c = 0, f = 0, u = 0, v;
+    for (let j = 0; j < n.length; j++) {
+      let A = n[j];
+      if (c === 0 && f === 0) {
+        if (A === xe) {
+          i.push(n.slice(u, j)), u = j + Ke;
           continue;
         }
-        if (E === "/") {
-          v = R;
+        if (A === "/") {
+          v = j;
           continue;
         }
       }
-      E === "[" ? c++ : E === "]" ? c-- : E === "(" ? x++ : E === ")" && x--;
+      A === "[" ? c++ : A === "]" ? c-- : A === "(" ? f++ : A === ")" && f--;
     }
-    const y = l.length === 0 ? i : i.substring(f), w = Ze(y), _ = w !== y, T = v && v > f ? v - f : void 0;
+    const y = i.length === 0 ? n : n.substring(u), k = rr(y), R = k !== y, _ = v && v > u ? v - u : void 0;
     return {
-      modifiers: l,
-      hasImportantModifier: _,
-      baseClassName: w,
-      maybePostfixModifierPosition: T
+      modifiers: i,
+      hasImportantModifier: R,
+      baseClassName: k,
+      maybePostfixModifierPosition: _
     };
   };
-  if (n) {
-    const i = n + ge, l = o;
-    o = (c) => c.startsWith(i) ? l(c.substring(i.length)) : {
+  if (s) {
+    const n = s + xe, i = o;
+    o = (c) => c.startsWith(n) ? i(c.substring(n.length)) : {
       isExternal: !0,
       modifiers: [],
       hasImportantModifier: !1,
@@ -457,122 +457,122 @@ const ke = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, we = Te, Y
       maybePostfixModifierPosition: void 0
     };
   }
-  if (t) {
-    const i = o;
-    o = (l) => t({
-      className: l,
-      parseClassName: i
+  if (r) {
+    const n = o;
+    o = (i) => r({
+      className: i,
+      parseClassName: n
     });
   }
   return o;
-}, Ze = (e) => e.endsWith(be) ? e.substring(0, e.length - 1) : e.startsWith(be) ? e.substring(1) : e, Qe = (e) => {
-  const n = Object.fromEntries(e.orderSensitiveModifiers.map((o) => [o, !0]));
+}, rr = (e) => e.endsWith(he) ? e.substring(0, e.length - 1) : e.startsWith(he) ? e.substring(1) : e, tr = (e) => {
+  const s = Object.fromEntries(e.orderSensitiveModifiers.map((o) => [o, !0]));
   return (o) => {
     if (o.length <= 1)
       return o;
-    const i = [];
-    let l = [];
+    const n = [];
+    let i = [];
     return o.forEach((c) => {
-      c[0] === "[" || n[c] ? (i.push(...l.sort(), c), l = []) : l.push(c);
-    }), i.push(...l.sort()), i;
+      c[0] === "[" || s[c] ? (n.push(...i.sort(), c), i = []) : i.push(c);
+    }), n.push(...i.sort()), n;
   };
-}, Ke = (e) => ({
-  cache: Je(e.cacheSize),
-  parseClassName: He(e),
-  sortModifiers: Qe(e),
-  ...Ue(e)
-}), er = /\s+/, rr = (e, n) => {
+}, or = (e) => ({
+  cache: Qe(e.cacheSize),
+  parseClassName: er(e),
+  sortModifiers: tr(e),
+  ...Je(e)
+}), sr = /\s+/, nr = (e, s) => {
   const {
-    parseClassName: t,
+    parseClassName: r,
     getClassGroupId: o,
-    getConflictingClassGroupIds: i,
-    sortModifiers: l
-  } = n, c = [], x = e.trim().split(er);
-  let f = "";
-  for (let v = x.length - 1; v >= 0; v -= 1) {
-    const y = x[v], {
-      isExternal: w,
-      modifiers: _,
-      hasImportantModifier: T,
-      baseClassName: R,
-      maybePostfixModifierPosition: E
-    } = t(y);
-    if (w) {
-      f = y + (f.length > 0 ? " " + f : f);
+    getConflictingClassGroupIds: n,
+    sortModifiers: i
+  } = s, c = [], f = e.trim().split(sr);
+  let u = "";
+  for (let v = f.length - 1; v >= 0; v -= 1) {
+    const y = f[v], {
+      isExternal: k,
+      modifiers: R,
+      hasImportantModifier: _,
+      baseClassName: j,
+      maybePostfixModifierPosition: A
+    } = r(y);
+    if (k) {
+      u = y + (u.length > 0 ? " " + u : u);
       continue;
     }
-    let A = !!E, O = o(A ? R.substring(0, E) : R);
-    if (!O) {
-      if (!A) {
-        f = y + (f.length > 0 ? " " + f : f);
+    let C = !!A, M = o(C ? j.substring(0, A) : j);
+    if (!M) {
+      if (!C) {
+        u = y + (u.length > 0 ? " " + u : u);
         continue;
       }
-      if (O = o(R), !O) {
-        f = y + (f.length > 0 ? " " + f : f);
+      if (M = o(j), !M) {
+        u = y + (u.length > 0 ? " " + u : u);
         continue;
       }
-      A = !1;
+      C = !1;
     }
-    const D = l(_).join(":"), W = T ? D + be : D, G = W + O;
-    if (c.includes(G))
+    const q = i(R).join(":"), U = _ ? q + he : q, F = U + M;
+    if (c.includes(F))
       continue;
-    c.push(G);
-    const V = i(O, A);
-    for (let j = 0; j < V.length; ++j) {
-      const Y = V[j];
-      c.push(W + Y);
+    c.push(F);
+    const L = n(M, C);
+    for (let O = 0; O < L.length; ++O) {
+      const B = L[O];
+      c.push(U + B);
     }
-    f = y + (f.length > 0 ? " " + f : f);
+    u = y + (u.length > 0 ? " " + u : u);
   }
-  return f;
+  return u;
 };
-function tr() {
-  let e = 0, n, t, o = "";
+function ar() {
+  let e = 0, s, r, o = "";
   for (; e < arguments.length; )
-    (n = arguments[e++]) && (t = Pe(n)) && (o && (o += " "), o += t);
+    (s = arguments[e++]) && (r = Pe(s)) && (o && (o += " "), o += r);
   return o;
 }
 const Pe = (e) => {
   if (typeof e == "string")
     return e;
-  let n, t = "";
+  let s, r = "";
   for (let o = 0; o < e.length; o++)
-    e[o] && (n = Pe(e[o])) && (t && (t += " "), t += n);
-  return t;
+    e[o] && (s = Pe(e[o])) && (r && (r += " "), r += s);
+  return r;
 };
-function or(e, ...n) {
-  let t, o, i, l = c;
-  function c(f) {
-    const v = n.reduce((y, w) => w(y), e());
-    return t = Ke(v), o = t.cache.get, i = t.cache.set, l = x, x(f);
+function lr(e, ...s) {
+  let r, o, n, i = c;
+  function c(u) {
+    const v = s.reduce((y, k) => k(y), e());
+    return r = or(v), o = r.cache.get, n = r.cache.set, i = f, f(u);
   }
-  function x(f) {
-    const v = o(f);
+  function f(u) {
+    const v = o(u);
     if (v)
       return v;
-    const y = rr(f, t);
-    return i(f, y), y;
+    const y = nr(u, r);
+    return n(u, y), y;
   }
   return function() {
-    return l(tr.apply(null, arguments));
+    return i(ar.apply(null, arguments));
   };
 }
-const k = (e) => {
-  const n = (t) => t[e] || [];
-  return n.isThemeGetter = !0, n;
-}, ze = /^\[(?:(\w[\w-]*):)?(.+)\]$/i, Oe = /^\((?:(\w[\w-]*):)?(.+)\)$/i, nr = /^\d+\/\d+$/, sr = /^(\d+(\.\d+)?)?(xs|sm|md|lg|xl)$/, ar = /\d+(%|px|r?em|[sdl]?v([hwib]|min|max)|pt|pc|in|cm|mm|cap|ch|ex|r?lh|cq(w|h|i|b|min|max))|\b(calc|min|max|clamp)\(.+\)|^0$/, ir = /^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color-mix)\(.+\)$/, lr = /^(inset_)?-?((\d+)?\.?(\d+)[a-z]+|0)_-?((\d+)?\.?(\d+)[a-z]+|0)/, cr = /^(url|image|image-set|cross-fade|element|(repeating-)?(linear|radial|conic)-gradient)\(.+\)$/, J = (e) => nr.test(e), p = (e) => !!e && !Number.isNaN(Number(e)), F = (e) => !!e && Number.isInteger(Number(e)), me = (e) => e.endsWith("%") && p(e.slice(0, -1)), I = (e) => sr.test(e), dr = () => !0, ur = (e) => (
+const E = (e) => {
+  const s = (r) => r[e] || [];
+  return s.isThemeGetter = !0, s;
+}, Me = /^\[(?:(\w[\w-]*):)?(.+)\]$/i, Oe = /^\((?:(\w[\w-]*):)?(.+)\)$/i, ir = /^\d+\/\d+$/, cr = /^(\d+(\.\d+)?)?(xs|sm|md|lg|xl)$/, dr = /\d+(%|px|r?em|[sdl]?v([hwib]|min|max)|pt|pc|in|cm|mm|cap|ch|ex|r?lh|cq(w|h|i|b|min|max))|\b(calc|min|max|clamp)\(.+\)|^0$/, ur = /^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color-mix)\(.+\)$/, mr = /^(inset_)?-?((\d+)?\.?(\d+)[a-z]+|0)_-?((\d+)?\.?(\d+)[a-z]+|0)/, fr = /^(url|image|image-set|cross-fade|element|(repeating-)?(linear|radial|conic)-gradient)\(.+\)$/, X = (e) => ir.test(e), g = (e) => !!e && !Number.isNaN(Number(e)), Y = (e) => !!e && Number.isInteger(Number(e)), pe = (e) => e.endsWith("%") && g(e.slice(0, -1)), V = (e) => cr.test(e), pr = () => !0, br = (e) => (
   // `colorFunctionRegex` check is necessary because color functions can have percentages in them which which would be incorrectly classified as lengths.
   // For example, `hsl(0 0% 0%)` would be classified as a length without this check.
   // I could also use lookbehind assertion in `lengthUnitRegex` but that isn't supported widely enough.
-  ar.test(e) && !ir.test(e)
-), je = () => !1, mr = (e) => lr.test(e), fr = (e) => cr.test(e), pr = (e) => !s(e) && !a(e), br = (e) => X(e, Ie, je), s = (e) => ze.test(e), U = (e) => X(e, Ge, ur), fe = (e) => X(e, yr, p), _e = (e) => X(e, Me, je), gr = (e) => X(e, Ne, fr), ce = (e) => X(e, Ve, mr), a = (e) => Oe.test(e), oe = (e) => H(e, Ge), hr = (e) => H(e, kr), Ae = (e) => H(e, Me), xr = (e) => H(e, Ie), vr = (e) => H(e, Ne), de = (e) => H(e, Ve, !0), X = (e, n, t) => {
-  const o = ze.exec(e);
-  return o ? o[1] ? n(o[1]) : t(o[2]) : !1;
-}, H = (e, n, t = !1) => {
+  dr.test(e) && !ur.test(e)
+), Ie = () => !1, gr = (e) => mr.test(e), hr = (e) => fr.test(e), xr = (e) => !a(e) && !l(e), vr = (e) => Z(e, Fe, Ie), a = (e) => Me.test(e), D = (e) => Z(e, Le, br), be = (e) => Z(e, jr, g), Ce = (e) => Z(e, Ge, Ie), wr = (e) => Z(e, Ve, hr), de = (e) => Z(e, $e, gr), l = (e) => Oe.test(e), ne = (e) => Q(e, Le), yr = (e) => Q(e, Er), Ne = (e) => Q(e, Ge), kr = (e) => Q(e, Fe), Rr = (e) => Q(e, Ve), ue = (e) => Q(e, $e, !0), Z = (e, s, r) => {
+  const o = Me.exec(e);
+  return o ? o[1] ? s(o[1]) : r(o[2]) : !1;
+}, Q = (e, s, r = !1) => {
   const o = Oe.exec(e);
-  return o ? o[1] ? n(o[1]) : t : !1;
-}, Me = (e) => e === "position" || e === "percentage", Ne = (e) => e === "image" || e === "url", Ie = (e) => e === "length" || e === "size" || e === "bg-size", Ge = (e) => e === "length", yr = (e) => e === "number", kr = (e) => e === "family-name", Ve = (e) => e === "shadow", wr = () => {
-  const e = k("color"), n = k("font"), t = k("text"), o = k("font-weight"), i = k("tracking"), l = k("leading"), c = k("breakpoint"), x = k("container"), f = k("spacing"), v = k("radius"), y = k("shadow"), w = k("inset-shadow"), _ = k("text-shadow"), T = k("drop-shadow"), R = k("blur"), E = k("perspective"), A = k("aspect"), O = k("ease"), D = k("animate"), W = () => ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"], G = () => [
+  return o ? o[1] ? s(o[1]) : r : !1;
+}, Ge = (e) => e === "position" || e === "percentage", Ve = (e) => e === "image" || e === "url", Fe = (e) => e === "length" || e === "size" || e === "bg-size", Le = (e) => e === "length", jr = (e) => e === "number", Er = (e) => e === "family-name", $e = (e) => e === "shadow", _r = () => {
+  const e = E("color"), s = E("font"), r = E("text"), o = E("font-weight"), n = E("tracking"), i = E("leading"), c = E("breakpoint"), f = E("container"), u = E("spacing"), v = E("radius"), y = E("shadow"), k = E("inset-shadow"), R = E("text-shadow"), _ = E("drop-shadow"), j = E("blur"), A = E("perspective"), C = E("aspect"), M = E("ease"), q = E("animate"), U = () => ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"], F = () => [
     "center",
     "top",
     "bottom",
@@ -590,51 +590,51 @@ const k = (e) => {
     "bottom-left",
     // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
     "left-bottom"
-  ], V = () => [...G(), a, s], j = () => ["auto", "hidden", "clip", "visible", "scroll"], Y = () => ["auto", "contain", "none"], u = () => [a, s, f], S = () => [J, "full", "auto", ...u()], se = () => [F, "none", "subgrid", a, s], ae = () => ["auto", {
-    span: ["full", F, a, s]
-  }, F, a, s], L = () => [F, "auto", a, s], Z = () => ["auto", "min", "max", "fr", a, s], Q = () => ["start", "end", "center", "between", "around", "evenly", "stretch", "baseline", "center-safe", "end-safe"], P = () => ["start", "end", "center", "stretch", "center-safe", "end-safe"], C = () => ["auto", ...u()], z = () => [J, "auto", "full", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", ...u()], d = () => [e, a, s], K = () => [...G(), Ae, _e, {
-    position: [a, s]
-  }], ee = () => ["no-repeat", {
+  ], L = () => [...F(), l, a], O = () => ["auto", "hidden", "clip", "visible", "scroll"], B = () => ["auto", "contain", "none"], m = () => [l, a, u], N = () => [X, "full", "auto", ...m()], ae = () => [Y, "none", "subgrid", l, a], le = () => ["auto", {
+    span: ["full", Y, l, a]
+  }, Y, l, a], $ = () => [Y, "auto", l, a], K = () => ["auto", "min", "max", "fr", l, a], ee = () => ["start", "end", "center", "between", "around", "evenly", "stretch", "baseline", "center-safe", "end-safe"], z = () => ["start", "end", "center", "stretch", "center-safe", "end-safe"], T = () => ["auto", ...m()], P = () => [X, "auto", "full", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", ...m()], d = () => [e, l, a], re = () => [...F(), Ne, Ce, {
+    position: [l, a]
+  }], te = () => ["no-repeat", {
     repeat: ["", "x", "y", "space", "round"]
-  }], r = () => ["auto", "cover", "contain", xr, br, {
-    size: [a, s]
-  }], m = () => [me, oe, U], b = () => [
+  }], t = () => ["auto", "cover", "contain", kr, vr, {
+    size: [l, a]
+  }], p = () => [pe, ne, D], h = () => [
     // Deprecated since Tailwind CSS v4.0.0
     "",
     "none",
     "full",
     v,
-    a,
-    s
-  ], h = () => ["", p, oe, U], M = () => ["solid", "dashed", "dotted", "double"], B = () => ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"], g = () => [p, me, Ae, _e], N = () => [
+    l,
+    a
+  ], w = () => ["", g, ne, D], I = () => ["solid", "dashed", "dotted", "double"], J = () => ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"], x = () => [g, pe, Ne, Ce], G = () => [
     // Deprecated since Tailwind CSS v4.0.0
     "",
     "none",
-    R,
-    a,
-    s
-  ], $ = () => ["none", p, a, s], q = () => ["none", p, a, s], ue = () => [p, a, s], ie = () => [J, "full", ...u()];
+    j,
+    l,
+    a
+  ], W = () => ["none", g, l, a], H = () => ["none", g, l, a], fe = () => [g, l, a], ie = () => [X, "full", ...m()];
   return {
     cacheSize: 500,
     theme: {
       animate: ["spin", "ping", "pulse", "bounce"],
       aspect: ["video"],
-      blur: [I],
-      breakpoint: [I],
-      color: [dr],
-      container: [I],
-      "drop-shadow": [I],
+      blur: [V],
+      breakpoint: [V],
+      color: [pr],
+      container: [V],
+      "drop-shadow": [V],
       ease: ["in", "out", "in-out"],
-      font: [pr],
+      font: [xr],
       "font-weight": ["thin", "extralight", "light", "normal", "medium", "semibold", "bold", "extrabold", "black"],
-      "inset-shadow": [I],
+      "inset-shadow": [V],
       leading: ["none", "tight", "snug", "normal", "relaxed", "loose"],
       perspective: ["dramatic", "near", "normal", "midrange", "distant", "none"],
-      radius: [I],
-      shadow: [I],
-      spacing: ["px", p],
-      text: [I],
-      "text-shadow": [I],
+      radius: [V],
+      shadow: [V],
+      spacing: ["px", g],
+      text: [V],
+      "text-shadow": [V],
       tracking: ["tighter", "tight", "normal", "wide", "wider", "widest"]
     },
     classGroups: {
@@ -646,7 +646,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/aspect-ratio
        */
       aspect: [{
-        aspect: ["auto", "square", J, s, a, A]
+        aspect: ["auto", "square", X, a, l, C]
       }],
       /**
        * Container
@@ -659,21 +659,21 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/columns
        */
       columns: [{
-        columns: [p, s, a, x]
+        columns: [g, a, l, f]
       }],
       /**
        * Break After
        * @see https://tailwindcss.com/docs/break-after
        */
       "break-after": [{
-        "break-after": W()
+        "break-after": U()
       }],
       /**
        * Break Before
        * @see https://tailwindcss.com/docs/break-before
        */
       "break-before": [{
-        "break-before": W()
+        "break-before": U()
       }],
       /**
        * Break Inside
@@ -737,49 +737,49 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/object-position
        */
       "object-position": [{
-        object: V()
+        object: L()
       }],
       /**
        * Overflow
        * @see https://tailwindcss.com/docs/overflow
        */
       overflow: [{
-        overflow: j()
+        overflow: O()
       }],
       /**
        * Overflow X
        * @see https://tailwindcss.com/docs/overflow
        */
       "overflow-x": [{
-        "overflow-x": j()
+        "overflow-x": O()
       }],
       /**
        * Overflow Y
        * @see https://tailwindcss.com/docs/overflow
        */
       "overflow-y": [{
-        "overflow-y": j()
+        "overflow-y": O()
       }],
       /**
        * Overscroll Behavior
        * @see https://tailwindcss.com/docs/overscroll-behavior
        */
       overscroll: [{
-        overscroll: Y()
+        overscroll: B()
       }],
       /**
        * Overscroll Behavior X
        * @see https://tailwindcss.com/docs/overscroll-behavior
        */
       "overscroll-x": [{
-        "overscroll-x": Y()
+        "overscroll-x": B()
       }],
       /**
        * Overscroll Behavior Y
        * @see https://tailwindcss.com/docs/overscroll-behavior
        */
       "overscroll-y": [{
-        "overscroll-y": Y()
+        "overscroll-y": B()
       }],
       /**
        * Position
@@ -791,63 +791,63 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       inset: [{
-        inset: S()
+        inset: N()
       }],
       /**
        * Right / Left
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       "inset-x": [{
-        "inset-x": S()
+        "inset-x": N()
       }],
       /**
        * Top / Bottom
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       "inset-y": [{
-        "inset-y": S()
+        "inset-y": N()
       }],
       /**
        * Start
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       start: [{
-        start: S()
+        start: N()
       }],
       /**
        * End
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       end: [{
-        end: S()
+        end: N()
       }],
       /**
        * Top
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       top: [{
-        top: S()
+        top: N()
       }],
       /**
        * Right
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       right: [{
-        right: S()
+        right: N()
       }],
       /**
        * Bottom
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       bottom: [{
-        bottom: S()
+        bottom: N()
       }],
       /**
        * Left
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       left: [{
-        left: S()
+        left: N()
       }],
       /**
        * Visibility
@@ -859,7 +859,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/z-index
        */
       z: [{
-        z: [F, "auto", a, s]
+        z: [Y, "auto", l, a]
       }],
       // ------------------------
       // --- Flexbox and Grid ---
@@ -869,7 +869,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/flex-basis
        */
       basis: [{
-        basis: [J, "full", "auto", x, ...u()]
+        basis: [X, "full", "auto", f, ...m()]
       }],
       /**
        * Flex Direction
@@ -890,84 +890,84 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/flex
        */
       flex: [{
-        flex: [p, J, "auto", "initial", "none", s]
+        flex: [g, X, "auto", "initial", "none", a]
       }],
       /**
        * Flex Grow
        * @see https://tailwindcss.com/docs/flex-grow
        */
       grow: [{
-        grow: ["", p, a, s]
+        grow: ["", g, l, a]
       }],
       /**
        * Flex Shrink
        * @see https://tailwindcss.com/docs/flex-shrink
        */
       shrink: [{
-        shrink: ["", p, a, s]
+        shrink: ["", g, l, a]
       }],
       /**
        * Order
        * @see https://tailwindcss.com/docs/order
        */
       order: [{
-        order: [F, "first", "last", "none", a, s]
+        order: [Y, "first", "last", "none", l, a]
       }],
       /**
        * Grid Template Columns
        * @see https://tailwindcss.com/docs/grid-template-columns
        */
       "grid-cols": [{
-        "grid-cols": se()
+        "grid-cols": ae()
       }],
       /**
        * Grid Column Start / End
        * @see https://tailwindcss.com/docs/grid-column
        */
       "col-start-end": [{
-        col: ae()
+        col: le()
       }],
       /**
        * Grid Column Start
        * @see https://tailwindcss.com/docs/grid-column
        */
       "col-start": [{
-        "col-start": L()
+        "col-start": $()
       }],
       /**
        * Grid Column End
        * @see https://tailwindcss.com/docs/grid-column
        */
       "col-end": [{
-        "col-end": L()
+        "col-end": $()
       }],
       /**
        * Grid Template Rows
        * @see https://tailwindcss.com/docs/grid-template-rows
        */
       "grid-rows": [{
-        "grid-rows": se()
+        "grid-rows": ae()
       }],
       /**
        * Grid Row Start / End
        * @see https://tailwindcss.com/docs/grid-row
        */
       "row-start-end": [{
-        row: ae()
+        row: le()
       }],
       /**
        * Grid Row Start
        * @see https://tailwindcss.com/docs/grid-row
        */
       "row-start": [{
-        "row-start": L()
+        "row-start": $()
       }],
       /**
        * Grid Row End
        * @see https://tailwindcss.com/docs/grid-row
        */
       "row-end": [{
-        "row-end": L()
+        "row-end": $()
       }],
       /**
        * Grid Auto Flow
@@ -981,70 +981,70 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/grid-auto-columns
        */
       "auto-cols": [{
-        "auto-cols": Z()
+        "auto-cols": K()
       }],
       /**
        * Grid Auto Rows
        * @see https://tailwindcss.com/docs/grid-auto-rows
        */
       "auto-rows": [{
-        "auto-rows": Z()
+        "auto-rows": K()
       }],
       /**
        * Gap
        * @see https://tailwindcss.com/docs/gap
        */
       gap: [{
-        gap: u()
+        gap: m()
       }],
       /**
        * Gap X
        * @see https://tailwindcss.com/docs/gap
        */
       "gap-x": [{
-        "gap-x": u()
+        "gap-x": m()
       }],
       /**
        * Gap Y
        * @see https://tailwindcss.com/docs/gap
        */
       "gap-y": [{
-        "gap-y": u()
+        "gap-y": m()
       }],
       /**
        * Justify Content
        * @see https://tailwindcss.com/docs/justify-content
        */
       "justify-content": [{
-        justify: [...Q(), "normal"]
+        justify: [...ee(), "normal"]
       }],
       /**
        * Justify Items
        * @see https://tailwindcss.com/docs/justify-items
        */
       "justify-items": [{
-        "justify-items": [...P(), "normal"]
+        "justify-items": [...z(), "normal"]
       }],
       /**
        * Justify Self
        * @see https://tailwindcss.com/docs/justify-self
        */
       "justify-self": [{
-        "justify-self": ["auto", ...P()]
+        "justify-self": ["auto", ...z()]
       }],
       /**
        * Align Content
        * @see https://tailwindcss.com/docs/align-content
        */
       "align-content": [{
-        content: ["normal", ...Q()]
+        content: ["normal", ...ee()]
       }],
       /**
        * Align Items
        * @see https://tailwindcss.com/docs/align-items
        */
       "align-items": [{
-        items: [...P(), {
+        items: [...z(), {
           baseline: ["", "last"]
         }]
       }],
@@ -1053,7 +1053,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/align-self
        */
       "align-self": [{
-        self: ["auto", ...P(), {
+        self: ["auto", ...z(), {
           baseline: ["", "last"]
         }]
       }],
@@ -1062,21 +1062,21 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/place-content
        */
       "place-content": [{
-        "place-content": Q()
+        "place-content": ee()
       }],
       /**
        * Place Items
        * @see https://tailwindcss.com/docs/place-items
        */
       "place-items": [{
-        "place-items": [...P(), "baseline"]
+        "place-items": [...z(), "baseline"]
       }],
       /**
        * Place Self
        * @see https://tailwindcss.com/docs/place-self
        */
       "place-self": [{
-        "place-self": ["auto", ...P()]
+        "place-self": ["auto", ...z()]
       }],
       // Spacing
       /**
@@ -1084,133 +1084,133 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/padding
        */
       p: [{
-        p: u()
+        p: m()
       }],
       /**
        * Padding X
        * @see https://tailwindcss.com/docs/padding
        */
       px: [{
-        px: u()
+        px: m()
       }],
       /**
        * Padding Y
        * @see https://tailwindcss.com/docs/padding
        */
       py: [{
-        py: u()
+        py: m()
       }],
       /**
        * Padding Start
        * @see https://tailwindcss.com/docs/padding
        */
       ps: [{
-        ps: u()
+        ps: m()
       }],
       /**
        * Padding End
        * @see https://tailwindcss.com/docs/padding
        */
       pe: [{
-        pe: u()
+        pe: m()
       }],
       /**
        * Padding Top
        * @see https://tailwindcss.com/docs/padding
        */
       pt: [{
-        pt: u()
+        pt: m()
       }],
       /**
        * Padding Right
        * @see https://tailwindcss.com/docs/padding
        */
       pr: [{
-        pr: u()
+        pr: m()
       }],
       /**
        * Padding Bottom
        * @see https://tailwindcss.com/docs/padding
        */
       pb: [{
-        pb: u()
+        pb: m()
       }],
       /**
        * Padding Left
        * @see https://tailwindcss.com/docs/padding
        */
       pl: [{
-        pl: u()
+        pl: m()
       }],
       /**
        * Margin
        * @see https://tailwindcss.com/docs/margin
        */
       m: [{
-        m: C()
+        m: T()
       }],
       /**
        * Margin X
        * @see https://tailwindcss.com/docs/margin
        */
       mx: [{
-        mx: C()
+        mx: T()
       }],
       /**
        * Margin Y
        * @see https://tailwindcss.com/docs/margin
        */
       my: [{
-        my: C()
+        my: T()
       }],
       /**
        * Margin Start
        * @see https://tailwindcss.com/docs/margin
        */
       ms: [{
-        ms: C()
+        ms: T()
       }],
       /**
        * Margin End
        * @see https://tailwindcss.com/docs/margin
        */
       me: [{
-        me: C()
+        me: T()
       }],
       /**
        * Margin Top
        * @see https://tailwindcss.com/docs/margin
        */
       mt: [{
-        mt: C()
+        mt: T()
       }],
       /**
        * Margin Right
        * @see https://tailwindcss.com/docs/margin
        */
       mr: [{
-        mr: C()
+        mr: T()
       }],
       /**
        * Margin Bottom
        * @see https://tailwindcss.com/docs/margin
        */
       mb: [{
-        mb: C()
+        mb: T()
       }],
       /**
        * Margin Left
        * @see https://tailwindcss.com/docs/margin
        */
       ml: [{
-        ml: C()
+        ml: T()
       }],
       /**
        * Space Between X
        * @see https://tailwindcss.com/docs/margin#adding-space-between-children
        */
       "space-x": [{
-        "space-x": u()
+        "space-x": m()
       }],
       /**
        * Space Between X Reverse
@@ -1222,7 +1222,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/margin#adding-space-between-children
        */
       "space-y": [{
-        "space-y": u()
+        "space-y": m()
       }],
       /**
        * Space Between Y Reverse
@@ -1237,14 +1237,14 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/width#setting-both-width-and-height
        */
       size: [{
-        size: z()
+        size: P()
       }],
       /**
        * Width
        * @see https://tailwindcss.com/docs/width
        */
       w: [{
-        w: [x, "screen", ...z()]
+        w: [f, "screen", ...P()]
       }],
       /**
        * Min-Width
@@ -1252,11 +1252,11 @@ const k = (e) => {
        */
       "min-w": [{
         "min-w": [
-          x,
+          f,
           "screen",
           /** Deprecated. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
           "none",
-          ...z()
+          ...P()
         ]
       }],
       /**
@@ -1265,7 +1265,7 @@ const k = (e) => {
        */
       "max-w": [{
         "max-w": [
-          x,
+          f,
           "screen",
           "none",
           /** Deprecated since Tailwind CSS v4.0.0. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
@@ -1274,7 +1274,7 @@ const k = (e) => {
           {
             screen: [c]
           },
-          ...z()
+          ...P()
         ]
       }],
       /**
@@ -1282,21 +1282,21 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/height
        */
       h: [{
-        h: ["screen", "lh", ...z()]
+        h: ["screen", "lh", ...P()]
       }],
       /**
        * Min-Height
        * @see https://tailwindcss.com/docs/min-height
        */
       "min-h": [{
-        "min-h": ["screen", "lh", "none", ...z()]
+        "min-h": ["screen", "lh", "none", ...P()]
       }],
       /**
        * Max-Height
        * @see https://tailwindcss.com/docs/max-height
        */
       "max-h": [{
-        "max-h": ["screen", "lh", ...z()]
+        "max-h": ["screen", "lh", ...P()]
       }],
       // ------------------
       // --- Typography ---
@@ -1306,7 +1306,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/font-size
        */
       "font-size": [{
-        text: ["base", t, oe, U]
+        text: ["base", r, ne, D]
       }],
       /**
        * Font Smoothing
@@ -1323,21 +1323,21 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/font-weight
        */
       "font-weight": [{
-        font: [o, a, fe]
+        font: [o, l, be]
       }],
       /**
        * Font Stretch
        * @see https://tailwindcss.com/docs/font-stretch
        */
       "font-stretch": [{
-        "font-stretch": ["ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "normal", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded", me, s]
+        "font-stretch": ["ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "normal", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded", pe, a]
       }],
       /**
        * Font Family
        * @see https://tailwindcss.com/docs/font-family
        */
       "font-family": [{
-        font: [hr, s, n]
+        font: [yr, a, s]
       }],
       /**
        * Font Variant Numeric
@@ -1374,14 +1374,14 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/letter-spacing
        */
       tracking: [{
-        tracking: [i, a, s]
+        tracking: [n, l, a]
       }],
       /**
        * Line Clamp
        * @see https://tailwindcss.com/docs/line-clamp
        */
       "line-clamp": [{
-        "line-clamp": [p, "none", a, fe]
+        "line-clamp": [g, "none", l, be]
       }],
       /**
        * Line Height
@@ -1390,8 +1390,8 @@ const k = (e) => {
       leading: [{
         leading: [
           /** Deprecated since Tailwind CSS v4.0.0. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
-          l,
-          ...u()
+          i,
+          ...m()
         ]
       }],
       /**
@@ -1399,7 +1399,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/list-style-image
        */
       "list-image": [{
-        "list-image": ["none", a, s]
+        "list-image": ["none", l, a]
       }],
       /**
        * List Style Position
@@ -1413,7 +1413,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/list-style-type
        */
       "list-style-type": [{
-        list: ["disc", "decimal", "none", a, s]
+        list: ["disc", "decimal", "none", l, a]
       }],
       /**
        * Text Alignment
@@ -1447,14 +1447,14 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/text-decoration-style
        */
       "text-decoration-style": [{
-        decoration: [...M(), "wavy"]
+        decoration: [...I(), "wavy"]
       }],
       /**
        * Text Decoration Thickness
        * @see https://tailwindcss.com/docs/text-decoration-thickness
        */
       "text-decoration-thickness": [{
-        decoration: [p, "from-font", "auto", a, U]
+        decoration: [g, "from-font", "auto", l, D]
       }],
       /**
        * Text Decoration Color
@@ -1468,7 +1468,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/text-underline-offset
        */
       "underline-offset": [{
-        "underline-offset": [p, "auto", a, s]
+        "underline-offset": [g, "auto", l, a]
       }],
       /**
        * Text Transform
@@ -1492,14 +1492,14 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/text-indent
        */
       indent: [{
-        indent: u()
+        indent: m()
       }],
       /**
        * Vertical Alignment
        * @see https://tailwindcss.com/docs/vertical-align
        */
       "vertical-align": [{
-        align: ["baseline", "top", "middle", "bottom", "text-top", "text-bottom", "sub", "super", a, s]
+        align: ["baseline", "top", "middle", "bottom", "text-top", "text-bottom", "sub", "super", l, a]
       }],
       /**
        * Whitespace
@@ -1534,7 +1534,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/content
        */
       content: [{
-        content: ["none", a, s]
+        content: ["none", l, a]
       }],
       // -------------------
       // --- Backgrounds ---
@@ -1565,21 +1565,21 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/background-position
        */
       "bg-position": [{
-        bg: K()
+        bg: re()
       }],
       /**
        * Background Repeat
        * @see https://tailwindcss.com/docs/background-repeat
        */
       "bg-repeat": [{
-        bg: ee()
+        bg: te()
       }],
       /**
        * Background Size
        * @see https://tailwindcss.com/docs/background-size
        */
       "bg-size": [{
-        bg: r()
+        bg: t()
       }],
       /**
        * Background Image
@@ -1589,10 +1589,10 @@ const k = (e) => {
         bg: ["none", {
           linear: [{
             to: ["t", "tr", "r", "br", "b", "bl", "l", "tl"]
-          }, F, a, s],
-          radial: ["", a, s],
-          conic: [F, a, s]
-        }, vr, gr]
+          }, Y, l, a],
+          radial: ["", l, a],
+          conic: [Y, l, a]
+        }, Rr, wr]
       }],
       /**
        * Background Color
@@ -1606,21 +1606,21 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/gradient-color-stops
        */
       "gradient-from-pos": [{
-        from: m()
+        from: p()
       }],
       /**
        * Gradient Color Stops Via Position
        * @see https://tailwindcss.com/docs/gradient-color-stops
        */
       "gradient-via-pos": [{
-        via: m()
+        via: p()
       }],
       /**
        * Gradient Color Stops To Position
        * @see https://tailwindcss.com/docs/gradient-color-stops
        */
       "gradient-to-pos": [{
-        to: m()
+        to: p()
       }],
       /**
        * Gradient Color Stops From
@@ -1651,175 +1651,175 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/border-radius
        */
       rounded: [{
-        rounded: b()
+        rounded: h()
       }],
       /**
        * Border Radius Start
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-s": [{
-        "rounded-s": b()
+        "rounded-s": h()
       }],
       /**
        * Border Radius End
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-e": [{
-        "rounded-e": b()
+        "rounded-e": h()
       }],
       /**
        * Border Radius Top
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-t": [{
-        "rounded-t": b()
+        "rounded-t": h()
       }],
       /**
        * Border Radius Right
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-r": [{
-        "rounded-r": b()
+        "rounded-r": h()
       }],
       /**
        * Border Radius Bottom
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-b": [{
-        "rounded-b": b()
+        "rounded-b": h()
       }],
       /**
        * Border Radius Left
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-l": [{
-        "rounded-l": b()
+        "rounded-l": h()
       }],
       /**
        * Border Radius Start Start
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-ss": [{
-        "rounded-ss": b()
+        "rounded-ss": h()
       }],
       /**
        * Border Radius Start End
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-se": [{
-        "rounded-se": b()
+        "rounded-se": h()
       }],
       /**
        * Border Radius End End
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-ee": [{
-        "rounded-ee": b()
+        "rounded-ee": h()
       }],
       /**
        * Border Radius End Start
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-es": [{
-        "rounded-es": b()
+        "rounded-es": h()
       }],
       /**
        * Border Radius Top Left
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-tl": [{
-        "rounded-tl": b()
+        "rounded-tl": h()
       }],
       /**
        * Border Radius Top Right
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-tr": [{
-        "rounded-tr": b()
+        "rounded-tr": h()
       }],
       /**
        * Border Radius Bottom Right
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-br": [{
-        "rounded-br": b()
+        "rounded-br": h()
       }],
       /**
        * Border Radius Bottom Left
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-bl": [{
-        "rounded-bl": b()
+        "rounded-bl": h()
       }],
       /**
        * Border Width
        * @see https://tailwindcss.com/docs/border-width
        */
       "border-w": [{
-        border: h()
+        border: w()
       }],
       /**
        * Border Width X
        * @see https://tailwindcss.com/docs/border-width
        */
       "border-w-x": [{
-        "border-x": h()
+        "border-x": w()
       }],
       /**
        * Border Width Y
        * @see https://tailwindcss.com/docs/border-width
        */
       "border-w-y": [{
-        "border-y": h()
+        "border-y": w()
       }],
       /**
        * Border Width Start
        * @see https://tailwindcss.com/docs/border-width
        */
       "border-w-s": [{
-        "border-s": h()
+        "border-s": w()
       }],
       /**
        * Border Width End
        * @see https://tailwindcss.com/docs/border-width
        */
       "border-w-e": [{
-        "border-e": h()
+        "border-e": w()
       }],
       /**
        * Border Width Top
        * @see https://tailwindcss.com/docs/border-width
        */
       "border-w-t": [{
-        "border-t": h()
+        "border-t": w()
       }],
       /**
        * Border Width Right
        * @see https://tailwindcss.com/docs/border-width
        */
       "border-w-r": [{
-        "border-r": h()
+        "border-r": w()
       }],
       /**
        * Border Width Bottom
        * @see https://tailwindcss.com/docs/border-width
        */
       "border-w-b": [{
-        "border-b": h()
+        "border-b": w()
       }],
       /**
        * Border Width Left
        * @see https://tailwindcss.com/docs/border-width
        */
       "border-w-l": [{
-        "border-l": h()
+        "border-l": w()
       }],
       /**
        * Divide Width X
        * @see https://tailwindcss.com/docs/border-width#between-children
        */
       "divide-x": [{
-        "divide-x": h()
+        "divide-x": w()
       }],
       /**
        * Divide Width X Reverse
@@ -1831,7 +1831,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/border-width#between-children
        */
       "divide-y": [{
-        "divide-y": h()
+        "divide-y": w()
       }],
       /**
        * Divide Width Y Reverse
@@ -1843,14 +1843,14 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/border-style
        */
       "border-style": [{
-        border: [...M(), "hidden", "none"]
+        border: [...I(), "hidden", "none"]
       }],
       /**
        * Divide Style
        * @see https://tailwindcss.com/docs/border-style#setting-the-divider-style
        */
       "divide-style": [{
-        divide: [...M(), "hidden", "none"]
+        divide: [...I(), "hidden", "none"]
       }],
       /**
        * Border Color
@@ -1927,21 +1927,21 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/outline-style
        */
       "outline-style": [{
-        outline: [...M(), "none", "hidden"]
+        outline: [...I(), "none", "hidden"]
       }],
       /**
        * Outline Offset
        * @see https://tailwindcss.com/docs/outline-offset
        */
       "outline-offset": [{
-        "outline-offset": [p, a, s]
+        "outline-offset": [g, l, a]
       }],
       /**
        * Outline Width
        * @see https://tailwindcss.com/docs/outline-width
        */
       "outline-w": [{
-        outline: ["", p, oe, U]
+        outline: ["", g, ne, D]
       }],
       /**
        * Outline Color
@@ -1963,8 +1963,8 @@ const k = (e) => {
           "",
           "none",
           y,
-          de,
-          ce
+          ue,
+          de
         ]
       }],
       /**
@@ -1979,7 +1979,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/box-shadow#adding-an-inset-shadow
        */
       "inset-shadow": [{
-        "inset-shadow": ["none", w, de, ce]
+        "inset-shadow": ["none", k, ue, de]
       }],
       /**
        * Inset Box Shadow Color
@@ -1993,7 +1993,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/box-shadow#adding-a-ring
        */
       "ring-w": [{
-        ring: h()
+        ring: w()
       }],
       /**
        * Ring Width Inset
@@ -2016,7 +2016,7 @@ const k = (e) => {
        * @see https://github.com/tailwindlabs/tailwindcss/blob/v4.0.0/packages/tailwindcss/src/utilities.ts#L4158
        */
       "ring-offset-w": [{
-        "ring-offset": [p, U]
+        "ring-offset": [g, D]
       }],
       /**
        * Ring Offset Color
@@ -2032,7 +2032,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/box-shadow#adding-an-inset-ring
        */
       "inset-ring-w": [{
-        "inset-ring": h()
+        "inset-ring": w()
       }],
       /**
        * Inset Ring Color
@@ -2046,7 +2046,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/text-shadow
        */
       "text-shadow": [{
-        "text-shadow": ["none", _, de, ce]
+        "text-shadow": ["none", R, ue, de]
       }],
       /**
        * Text Shadow Color
@@ -2060,21 +2060,21 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/opacity
        */
       opacity: [{
-        opacity: [p, a, s]
+        opacity: [g, l, a]
       }],
       /**
        * Mix Blend Mode
        * @see https://tailwindcss.com/docs/mix-blend-mode
        */
       "mix-blend": [{
-        "mix-blend": [...B(), "plus-darker", "plus-lighter"]
+        "mix-blend": [...J(), "plus-darker", "plus-lighter"]
       }],
       /**
        * Background Blend Mode
        * @see https://tailwindcss.com/docs/background-blend-mode
        */
       "bg-blend": [{
-        "bg-blend": B()
+        "bg-blend": J()
       }],
       /**
        * Mask Clip
@@ -2095,13 +2095,13 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/mask-image
        */
       "mask-image-linear-pos": [{
-        "mask-linear": [p]
+        "mask-linear": [g]
       }],
       "mask-image-linear-from-pos": [{
-        "mask-linear-from": g()
+        "mask-linear-from": x()
       }],
       "mask-image-linear-to-pos": [{
-        "mask-linear-to": g()
+        "mask-linear-to": x()
       }],
       "mask-image-linear-from-color": [{
         "mask-linear-from": d()
@@ -2110,10 +2110,10 @@ const k = (e) => {
         "mask-linear-to": d()
       }],
       "mask-image-t-from-pos": [{
-        "mask-t-from": g()
+        "mask-t-from": x()
       }],
       "mask-image-t-to-pos": [{
-        "mask-t-to": g()
+        "mask-t-to": x()
       }],
       "mask-image-t-from-color": [{
         "mask-t-from": d()
@@ -2122,10 +2122,10 @@ const k = (e) => {
         "mask-t-to": d()
       }],
       "mask-image-r-from-pos": [{
-        "mask-r-from": g()
+        "mask-r-from": x()
       }],
       "mask-image-r-to-pos": [{
-        "mask-r-to": g()
+        "mask-r-to": x()
       }],
       "mask-image-r-from-color": [{
         "mask-r-from": d()
@@ -2134,10 +2134,10 @@ const k = (e) => {
         "mask-r-to": d()
       }],
       "mask-image-b-from-pos": [{
-        "mask-b-from": g()
+        "mask-b-from": x()
       }],
       "mask-image-b-to-pos": [{
-        "mask-b-to": g()
+        "mask-b-to": x()
       }],
       "mask-image-b-from-color": [{
         "mask-b-from": d()
@@ -2146,10 +2146,10 @@ const k = (e) => {
         "mask-b-to": d()
       }],
       "mask-image-l-from-pos": [{
-        "mask-l-from": g()
+        "mask-l-from": x()
       }],
       "mask-image-l-to-pos": [{
-        "mask-l-to": g()
+        "mask-l-to": x()
       }],
       "mask-image-l-from-color": [{
         "mask-l-from": d()
@@ -2158,10 +2158,10 @@ const k = (e) => {
         "mask-l-to": d()
       }],
       "mask-image-x-from-pos": [{
-        "mask-x-from": g()
+        "mask-x-from": x()
       }],
       "mask-image-x-to-pos": [{
-        "mask-x-to": g()
+        "mask-x-to": x()
       }],
       "mask-image-x-from-color": [{
         "mask-x-from": d()
@@ -2170,10 +2170,10 @@ const k = (e) => {
         "mask-x-to": d()
       }],
       "mask-image-y-from-pos": [{
-        "mask-y-from": g()
+        "mask-y-from": x()
       }],
       "mask-image-y-to-pos": [{
-        "mask-y-to": g()
+        "mask-y-to": x()
       }],
       "mask-image-y-from-color": [{
         "mask-y-from": d()
@@ -2182,13 +2182,13 @@ const k = (e) => {
         "mask-y-to": d()
       }],
       "mask-image-radial": [{
-        "mask-radial": [a, s]
+        "mask-radial": [l, a]
       }],
       "mask-image-radial-from-pos": [{
-        "mask-radial-from": g()
+        "mask-radial-from": x()
       }],
       "mask-image-radial-to-pos": [{
-        "mask-radial-to": g()
+        "mask-radial-to": x()
       }],
       "mask-image-radial-from-color": [{
         "mask-radial-from": d()
@@ -2206,16 +2206,16 @@ const k = (e) => {
         }]
       }],
       "mask-image-radial-pos": [{
-        "mask-radial-at": G()
+        "mask-radial-at": F()
       }],
       "mask-image-conic-pos": [{
-        "mask-conic": [p]
+        "mask-conic": [g]
       }],
       "mask-image-conic-from-pos": [{
-        "mask-conic-from": g()
+        "mask-conic-from": x()
       }],
       "mask-image-conic-to-pos": [{
-        "mask-conic-to": g()
+        "mask-conic-to": x()
       }],
       "mask-image-conic-from-color": [{
         "mask-conic-from": d()
@@ -2242,21 +2242,21 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/mask-position
        */
       "mask-position": [{
-        mask: K()
+        mask: re()
       }],
       /**
        * Mask Repeat
        * @see https://tailwindcss.com/docs/mask-repeat
        */
       "mask-repeat": [{
-        mask: ee()
+        mask: te()
       }],
       /**
        * Mask Size
        * @see https://tailwindcss.com/docs/mask-size
        */
       "mask-size": [{
-        mask: r()
+        mask: t()
       }],
       /**
        * Mask Type
@@ -2270,7 +2270,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/mask-image
        */
       "mask-image": [{
-        mask: ["none", a, s]
+        mask: ["none", l, a]
       }],
       // ---------------
       // --- Filters ---
@@ -2284,8 +2284,8 @@ const k = (e) => {
           // Deprecated since Tailwind CSS v3.0.0
           "",
           "none",
-          a,
-          s
+          l,
+          a
         ]
       }],
       /**
@@ -2293,21 +2293,21 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/blur
        */
       blur: [{
-        blur: N()
+        blur: G()
       }],
       /**
        * Brightness
        * @see https://tailwindcss.com/docs/brightness
        */
       brightness: [{
-        brightness: [p, a, s]
+        brightness: [g, l, a]
       }],
       /**
        * Contrast
        * @see https://tailwindcss.com/docs/contrast
        */
       contrast: [{
-        contrast: [p, a, s]
+        contrast: [g, l, a]
       }],
       /**
        * Drop Shadow
@@ -2318,9 +2318,9 @@ const k = (e) => {
           // Deprecated since Tailwind CSS v4.0.0
           "",
           "none",
-          T,
-          de,
-          ce
+          _,
+          ue,
+          de
         ]
       }],
       /**
@@ -2335,35 +2335,35 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/grayscale
        */
       grayscale: [{
-        grayscale: ["", p, a, s]
+        grayscale: ["", g, l, a]
       }],
       /**
        * Hue Rotate
        * @see https://tailwindcss.com/docs/hue-rotate
        */
       "hue-rotate": [{
-        "hue-rotate": [p, a, s]
+        "hue-rotate": [g, l, a]
       }],
       /**
        * Invert
        * @see https://tailwindcss.com/docs/invert
        */
       invert: [{
-        invert: ["", p, a, s]
+        invert: ["", g, l, a]
       }],
       /**
        * Saturate
        * @see https://tailwindcss.com/docs/saturate
        */
       saturate: [{
-        saturate: [p, a, s]
+        saturate: [g, l, a]
       }],
       /**
        * Sepia
        * @see https://tailwindcss.com/docs/sepia
        */
       sepia: [{
-        sepia: ["", p, a, s]
+        sepia: ["", g, l, a]
       }],
       /**
        * Backdrop Filter
@@ -2374,8 +2374,8 @@ const k = (e) => {
           // Deprecated since Tailwind CSS v3.0.0
           "",
           "none",
-          a,
-          s
+          l,
+          a
         ]
       }],
       /**
@@ -2383,63 +2383,63 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/backdrop-blur
        */
       "backdrop-blur": [{
-        "backdrop-blur": N()
+        "backdrop-blur": G()
       }],
       /**
        * Backdrop Brightness
        * @see https://tailwindcss.com/docs/backdrop-brightness
        */
       "backdrop-brightness": [{
-        "backdrop-brightness": [p, a, s]
+        "backdrop-brightness": [g, l, a]
       }],
       /**
        * Backdrop Contrast
        * @see https://tailwindcss.com/docs/backdrop-contrast
        */
       "backdrop-contrast": [{
-        "backdrop-contrast": [p, a, s]
+        "backdrop-contrast": [g, l, a]
       }],
       /**
        * Backdrop Grayscale
        * @see https://tailwindcss.com/docs/backdrop-grayscale
        */
       "backdrop-grayscale": [{
-        "backdrop-grayscale": ["", p, a, s]
+        "backdrop-grayscale": ["", g, l, a]
       }],
       /**
        * Backdrop Hue Rotate
        * @see https://tailwindcss.com/docs/backdrop-hue-rotate
        */
       "backdrop-hue-rotate": [{
-        "backdrop-hue-rotate": [p, a, s]
+        "backdrop-hue-rotate": [g, l, a]
       }],
       /**
        * Backdrop Invert
        * @see https://tailwindcss.com/docs/backdrop-invert
        */
       "backdrop-invert": [{
-        "backdrop-invert": ["", p, a, s]
+        "backdrop-invert": ["", g, l, a]
       }],
       /**
        * Backdrop Opacity
        * @see https://tailwindcss.com/docs/backdrop-opacity
        */
       "backdrop-opacity": [{
-        "backdrop-opacity": [p, a, s]
+        "backdrop-opacity": [g, l, a]
       }],
       /**
        * Backdrop Saturate
        * @see https://tailwindcss.com/docs/backdrop-saturate
        */
       "backdrop-saturate": [{
-        "backdrop-saturate": [p, a, s]
+        "backdrop-saturate": [g, l, a]
       }],
       /**
        * Backdrop Sepia
        * @see https://tailwindcss.com/docs/backdrop-sepia
        */
       "backdrop-sepia": [{
-        "backdrop-sepia": ["", p, a, s]
+        "backdrop-sepia": ["", g, l, a]
       }],
       // --------------
       // --- Tables ---
@@ -2456,21 +2456,21 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/border-spacing
        */
       "border-spacing": [{
-        "border-spacing": u()
+        "border-spacing": m()
       }],
       /**
        * Border Spacing X
        * @see https://tailwindcss.com/docs/border-spacing
        */
       "border-spacing-x": [{
-        "border-spacing-x": u()
+        "border-spacing-x": m()
       }],
       /**
        * Border Spacing Y
        * @see https://tailwindcss.com/docs/border-spacing
        */
       "border-spacing-y": [{
-        "border-spacing-y": u()
+        "border-spacing-y": m()
       }],
       /**
        * Table Layout
@@ -2494,7 +2494,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/transition-property
        */
       transition: [{
-        transition: ["", "all", "colors", "opacity", "shadow", "transform", "none", a, s]
+        transition: ["", "all", "colors", "opacity", "shadow", "transform", "none", l, a]
       }],
       /**
        * Transition Behavior
@@ -2508,28 +2508,28 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/transition-duration
        */
       duration: [{
-        duration: [p, "initial", a, s]
+        duration: [g, "initial", l, a]
       }],
       /**
        * Transition Timing Function
        * @see https://tailwindcss.com/docs/transition-timing-function
        */
       ease: [{
-        ease: ["linear", "initial", O, a, s]
+        ease: ["linear", "initial", M, l, a]
       }],
       /**
        * Transition Delay
        * @see https://tailwindcss.com/docs/transition-delay
        */
       delay: [{
-        delay: [p, a, s]
+        delay: [g, l, a]
       }],
       /**
        * Animation
        * @see https://tailwindcss.com/docs/animation
        */
       animate: [{
-        animate: ["none", D, a, s]
+        animate: ["none", q, l, a]
       }],
       // ------------------
       // --- Transforms ---
@@ -2546,70 +2546,70 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/perspective
        */
       perspective: [{
-        perspective: [E, a, s]
+        perspective: [A, l, a]
       }],
       /**
        * Perspective Origin
        * @see https://tailwindcss.com/docs/perspective-origin
        */
       "perspective-origin": [{
-        "perspective-origin": V()
+        "perspective-origin": L()
       }],
       /**
        * Rotate
        * @see https://tailwindcss.com/docs/rotate
        */
       rotate: [{
-        rotate: $()
+        rotate: W()
       }],
       /**
        * Rotate X
        * @see https://tailwindcss.com/docs/rotate
        */
       "rotate-x": [{
-        "rotate-x": $()
+        "rotate-x": W()
       }],
       /**
        * Rotate Y
        * @see https://tailwindcss.com/docs/rotate
        */
       "rotate-y": [{
-        "rotate-y": $()
+        "rotate-y": W()
       }],
       /**
        * Rotate Z
        * @see https://tailwindcss.com/docs/rotate
        */
       "rotate-z": [{
-        "rotate-z": $()
+        "rotate-z": W()
       }],
       /**
        * Scale
        * @see https://tailwindcss.com/docs/scale
        */
       scale: [{
-        scale: q()
+        scale: H()
       }],
       /**
        * Scale X
        * @see https://tailwindcss.com/docs/scale
        */
       "scale-x": [{
-        "scale-x": q()
+        "scale-x": H()
       }],
       /**
        * Scale Y
        * @see https://tailwindcss.com/docs/scale
        */
       "scale-y": [{
-        "scale-y": q()
+        "scale-y": H()
       }],
       /**
        * Scale Z
        * @see https://tailwindcss.com/docs/scale
        */
       "scale-z": [{
-        "scale-z": q()
+        "scale-z": H()
       }],
       /**
        * Scale 3D
@@ -2621,35 +2621,35 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/skew
        */
       skew: [{
-        skew: ue()
+        skew: fe()
       }],
       /**
        * Skew X
        * @see https://tailwindcss.com/docs/skew
        */
       "skew-x": [{
-        "skew-x": ue()
+        "skew-x": fe()
       }],
       /**
        * Skew Y
        * @see https://tailwindcss.com/docs/skew
        */
       "skew-y": [{
-        "skew-y": ue()
+        "skew-y": fe()
       }],
       /**
        * Transform
        * @see https://tailwindcss.com/docs/transform
        */
       transform: [{
-        transform: [a, s, "", "none", "gpu", "cpu"]
+        transform: [l, a, "", "none", "gpu", "cpu"]
       }],
       /**
        * Transform Origin
        * @see https://tailwindcss.com/docs/transform-origin
        */
       "transform-origin": [{
-        origin: V()
+        origin: L()
       }],
       /**
        * Transform Style
@@ -2727,7 +2727,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/cursor
        */
       cursor: [{
-        cursor: ["auto", "default", "pointer", "wait", "text", "move", "help", "not-allowed", "none", "context-menu", "progress", "cell", "crosshair", "vertical-text", "alias", "copy", "no-drop", "grab", "grabbing", "all-scroll", "col-resize", "row-resize", "n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize", "ew-resize", "ns-resize", "nesw-resize", "nwse-resize", "zoom-in", "zoom-out", a, s]
+        cursor: ["auto", "default", "pointer", "wait", "text", "move", "help", "not-allowed", "none", "context-menu", "progress", "cell", "crosshair", "vertical-text", "alias", "copy", "no-drop", "grab", "grabbing", "all-scroll", "col-resize", "row-resize", "n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize", "ew-resize", "ns-resize", "nesw-resize", "nwse-resize", "zoom-in", "zoom-out", l, a]
       }],
       /**
        * Field Sizing
@@ -2762,126 +2762,126 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/scroll-margin
        */
       "scroll-m": [{
-        "scroll-m": u()
+        "scroll-m": m()
       }],
       /**
        * Scroll Margin X
        * @see https://tailwindcss.com/docs/scroll-margin
        */
       "scroll-mx": [{
-        "scroll-mx": u()
+        "scroll-mx": m()
       }],
       /**
        * Scroll Margin Y
        * @see https://tailwindcss.com/docs/scroll-margin
        */
       "scroll-my": [{
-        "scroll-my": u()
+        "scroll-my": m()
       }],
       /**
        * Scroll Margin Start
        * @see https://tailwindcss.com/docs/scroll-margin
        */
       "scroll-ms": [{
-        "scroll-ms": u()
+        "scroll-ms": m()
       }],
       /**
        * Scroll Margin End
        * @see https://tailwindcss.com/docs/scroll-margin
        */
       "scroll-me": [{
-        "scroll-me": u()
+        "scroll-me": m()
       }],
       /**
        * Scroll Margin Top
        * @see https://tailwindcss.com/docs/scroll-margin
        */
       "scroll-mt": [{
-        "scroll-mt": u()
+        "scroll-mt": m()
       }],
       /**
        * Scroll Margin Right
        * @see https://tailwindcss.com/docs/scroll-margin
        */
       "scroll-mr": [{
-        "scroll-mr": u()
+        "scroll-mr": m()
       }],
       /**
        * Scroll Margin Bottom
        * @see https://tailwindcss.com/docs/scroll-margin
        */
       "scroll-mb": [{
-        "scroll-mb": u()
+        "scroll-mb": m()
       }],
       /**
        * Scroll Margin Left
        * @see https://tailwindcss.com/docs/scroll-margin
        */
       "scroll-ml": [{
-        "scroll-ml": u()
+        "scroll-ml": m()
       }],
       /**
        * Scroll Padding
        * @see https://tailwindcss.com/docs/scroll-padding
        */
       "scroll-p": [{
-        "scroll-p": u()
+        "scroll-p": m()
       }],
       /**
        * Scroll Padding X
        * @see https://tailwindcss.com/docs/scroll-padding
        */
       "scroll-px": [{
-        "scroll-px": u()
+        "scroll-px": m()
       }],
       /**
        * Scroll Padding Y
        * @see https://tailwindcss.com/docs/scroll-padding
        */
       "scroll-py": [{
-        "scroll-py": u()
+        "scroll-py": m()
       }],
       /**
        * Scroll Padding Start
        * @see https://tailwindcss.com/docs/scroll-padding
        */
       "scroll-ps": [{
-        "scroll-ps": u()
+        "scroll-ps": m()
       }],
       /**
        * Scroll Padding End
        * @see https://tailwindcss.com/docs/scroll-padding
        */
       "scroll-pe": [{
-        "scroll-pe": u()
+        "scroll-pe": m()
       }],
       /**
        * Scroll Padding Top
        * @see https://tailwindcss.com/docs/scroll-padding
        */
       "scroll-pt": [{
-        "scroll-pt": u()
+        "scroll-pt": m()
       }],
       /**
        * Scroll Padding Right
        * @see https://tailwindcss.com/docs/scroll-padding
        */
       "scroll-pr": [{
-        "scroll-pr": u()
+        "scroll-pr": m()
       }],
       /**
        * Scroll Padding Bottom
        * @see https://tailwindcss.com/docs/scroll-padding
        */
       "scroll-pb": [{
-        "scroll-pb": u()
+        "scroll-pb": m()
       }],
       /**
        * Scroll Padding Left
        * @see https://tailwindcss.com/docs/scroll-padding
        */
       "scroll-pl": [{
-        "scroll-pl": u()
+        "scroll-pl": m()
       }],
       /**
        * Scroll Snap Align
@@ -2949,7 +2949,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/will-change
        */
       "will-change": [{
-        "will-change": ["auto", "scroll", "contents", "transform", a, s]
+        "will-change": ["auto", "scroll", "contents", "transform", l, a]
       }],
       // -----------
       // --- SVG ---
@@ -2966,7 +2966,7 @@ const k = (e) => {
        * @see https://tailwindcss.com/docs/stroke-width
        */
       "stroke-w": [{
-        stroke: [p, oe, U, fe]
+        stroke: [g, ne, D, be]
       }],
       /**
        * Stroke
@@ -3041,56 +3041,178 @@ const k = (e) => {
     },
     orderSensitiveModifiers: ["*", "**", "after", "backdrop", "before", "details-content", "file", "first-letter", "first-line", "marker", "placeholder", "selection"]
   };
-}, Rr = /* @__PURE__ */ or(wr);
-function Er(...e) {
-  return Rr(Te(e));
+}, Ar = /* @__PURE__ */ lr(_r);
+function S(...e) {
+  return Ar(me(e));
 }
-const _r = {
-  primary: "bg-blue-700 text-white",
-  secondary: "bg-gray-300",
-  danger: "bg-red-700 text-white",
-  default: "bg-white"
-}, Ar = {
-  outline: "border border-salte-500  hover:bg-slate-400 hover:text-white",
+const Cr = {
+  default: "bg-gray-500 text-white font-bold hover:bg-gray-500/80",
+  primary: "bg-blue-500 text-white font-bold hover:bg-blue-500/80",
+  secondary: "bg-green-500 text-white font-bold hover:bg-green-500/80",
+  danger: "bg-red-600 text-white font-bold hover:bg-red-600/80"
+}, Nr = {
   basic: "rounded-none",
-  rounded: "rounded-lg",
-  pill: "rounded-full"
-}, Sr = {
-  small: "py-1 px-2 text-xs",
-  medium: "py-2 px-3 text-base",
-  large: "py-3 px-6 text-lg",
-  full: "py-3 px-6 text-lg w-full"
-}, Tr = Ye("inline-block text-black rounded-lg px-5 py-3 font-bold", {
+  sm: "rounded-sm",
+  md: "rounded-md",
+  lg: "rounded-2xl",
+  full: "rounded-full"
+}, Tr = {
+  default: "h-10 px-4 py-2",
+  sm: "h-10 px-4 text-sm",
+  md: "h-12 px-8 text-md",
+  lg: "h-14 px-12 text-lg"
+}, Sr = qe("inline-flex shadow-xs hover:shadow-lg justify-center text-black px-5 py-3 text-sm font-medium", {
   variants: {
-    color: _r,
-    variant: Ar,
-    size: Sr
+    variant: Cr,
+    outline: {
+      true: "border border-input bg-transparent text-slate-600 hover:bg-slate-400 hover:text-white"
+    },
+    rounded: Nr,
+    size: Tr,
+    full: {
+      true: "w-full"
+    },
+    disabled: {
+      true: "!cursor-not-allowed"
+    },
+    loading: {
+      true: "!cursor-progress opacity-75"
+    }
   },
+  compoundVariants: [
+    { variant: "primary", outline: !0, className: "border-blue-500 text-blue-500 hover:bg-blue-500" },
+    { variant: "secondary", outline: !0, className: "border-green-500 text-green-500 hover:bg-green-500" },
+    { variant: "default", outline: !0, className: "border-gray-600 text-gray-600 hover:bg-gray-600" },
+    { variant: "danger", outline: !0, className: "border-red-600 text-red-600 hover:bg-red-600" },
+    { disabled: !0, class: "!border-gray-400 !cursor-not-allowed hover:!bg-gray-400" }
+  ],
   defaultVariants: {
     variant: "outline",
-    color: "default",
-    size: "sm"
+    rounded: "md",
+    size: "md",
+    disabled: !1,
+    loading: !1
   }
-}), Pr = ({ children: e, variant: n, color: t, className: o, size: i, ...l }) => /* @__PURE__ */ ne.jsx(
-  "button",
-  {
-    className: Er(Tr({ variant: n, color: t, className: o, size: i })),
-    ...l,
-    children: e
+}), zr = () => [".".repeat(4)].map((e) => /* @__PURE__ */ b.jsx("span", { className: "animate-ping delay-200", children: e })), Fr = Te(
+  ({ children: e, variant: s, outline: r, className: o, size: n, full: i, rounded: c, disabled: f, leftIcon: u, rightIcon: v, ref: y, loading: k, loadingMessage: R, ..._ }) => /* @__PURE__ */ b.jsxs(
+    "button",
+    {
+      ref: y,
+      disabled: f || k,
+      onClick: () => alert("ex"),
+      className: S(Sr({ variant: s, outline: r, className: o, size: n, full: i, rounded: c, disabled: f, loading: k })),
+      ..._,
+      children: [
+        u && !k && /* @__PURE__ */ b.jsx("span", { className: "mr-2 flex items-center", children: u }),
+        k ? R || /* @__PURE__ */ b.jsxs("span", { className: "gap-2", children: [
+          "Loading",
+          zr()
+        ] }) : e,
+        v && !k && /* @__PURE__ */ b.jsx("span", { className: "ml-2 flex items-center", children: v })
+      ]
+    }
+  )
+), Pr = {
+  dotted: "!border-dotted",
+  dashed: "!border-dashed"
+}, Lr = ({ children: e, className: s, separator: r }) => /* @__PURE__ */ b.jsxs("div", { className: S("mb-2 font-bold text-lg", s), children: [
+  /* @__PURE__ */ b.jsx("h2", { children: e }),
+  r ? /* @__PURE__ */ b.jsx("hr", { className: "mt-3 mb-3" }) : null
+] }), $r = ({ children: e, className: s }) => /* @__PURE__ */ b.jsx("div", { className: S("text-gray-700 ", s), children: e }), Wr = ({ children: e, separator: s, className: r }) => /* @__PURE__ */ b.jsxs("div", { className: S("mt-4 justify-end space-x-2 text-right", r), children: [
+  s ? /* @__PURE__ */ b.jsx("hr", { className: "mt-3 mb-3" }) : null,
+  e
+] }), Mr = ({ src: e, alt: s = "", className: r }) => /* @__PURE__ */ b.jsx("div", { className: S(r), children: /* @__PURE__ */ b.jsx("img", { src: e, alt: s, className: "w-full object-cover" }) }), Yr = ({ border: e, rounded: s, borderType: r, children: o, className: n, ...i }) => {
+  const c = we.toArray(o).some(
+    (f) => Ye(f) && f.type === Mr
+  ) && we.toArray(o).length === 1;
+  return /* @__PURE__ */ b.jsx("div", { className: S(
+    "w-full max-w-md bg-white gap-1 p-7 border-none shadow-md duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-xl",
+    Pr[r],
+    {
+      "!border-2 !border-solid": e,
+      "rounded-2xl": s,
+      "!p-0": c
+    },
+    n
+  ), ...i, children: o });
+}, Or = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, Ur = Te(
+  ({ type: e, error: s, name: r, success: o, message: n, disabled: i, placeholder: c, rounded: f, label: u, value: v, className: y, ...k }, R) => {
+    const _ = e === "email" ? Or.test(v || "") : !1, j = {
+      "rounded-lg": f,
+      "!border-gray-600 opacity-75 cursor-not-allowed": i,
+      "border-red-500": s,
+      "border-green-500": o || _
+    };
+    return /* @__PURE__ */ b.jsxs("div", { className: "flex flex-col items-start gap-1", children: [
+      u && /* @__PURE__ */ b.jsx("label", { htmlFor: r, className: me("ml-1"), children: u }),
+      /* @__PURE__ */ b.jsxs("div", { className: "flex flex-row items-center", children: [
+        /* @__PURE__ */ b.jsx(
+          "input",
+          {
+            ref: R,
+            id: r,
+            name: r,
+            type: e ?? "text",
+            placeholder: c,
+            disabled: i,
+            className: S("border-1 py-1 px-4 hover:shadow-md hover:border-blue-500", j, y),
+            ...k
+          }
+        ),
+        (o || _) && /* @__PURE__ */ b.jsx("span", { className: "text-green-500 ml-2 animate-bounce", children: /* @__PURE__ */ b.jsxs("svg", { xmlns: "http://www.w3.org/2000/svg", width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", className: "icon icon-tabler icons-tabler-outline icon-tabler-check", children: [
+          /* @__PURE__ */ b.jsx("path", { stroke: "none", d: "M0 0h24v24H0z", fill: "none" }),
+          /* @__PURE__ */ b.jsx("path", { d: "M5 12l5 5l10 -10" })
+        ] }) })
+      ] }),
+      n && /* @__PURE__ */ b.jsx("p", { className: me("ml-1", { "text-red-500": s, "text-blue-500": n }), children: _ ? "Invalid email" : n })
+    ] });
   }
-), zr = ({ children: e }) => /* @__PURE__ */ ne.jsxs("div", { children: [
-  "Esto es un card",
-  e
-] }), Or = ({ children: e }) => /* @__PURE__ */ ne.jsxs("div", { children: [
-  /* @__PURE__ */ ne.jsx("input", { type: "text", className: "rounded-lg border-2 py-1 px-4" }),
-  e
-] }), jr = ({ children: e }) => /* @__PURE__ */ ne.jsxs("div", { children: [
-  "Esto es un modal",
-  e
-] });
+), Ir = ({ children: e, onClose: s, separator: r, className: o }) => /* @__PURE__ */ b.jsx(b.Fragment, { children: /* @__PURE__ */ b.jsxs("div", { className: S(
+  "flex flex-row justify-between items-center w-full p-4",
+  { "border-b border-gray-500/50": r },
+  o
+), children: [
+  /* @__PURE__ */ b.jsx("h2", { className: "text-lg font-bold", children: e }),
+  /* @__PURE__ */ b.jsx("div", { onClick: s, className: "flex justify-end", children: /* @__PURE__ */ b.jsxs("svg", { xmlns: "http://www.w3.org/2000/svg", width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", className: "icon icon-tabler icons-tabler-outline icon-tabler-x", children: [
+    /* @__PURE__ */ b.jsx("path", { stroke: "none", d: "M0 0h24v24H0z", fill: "none" }),
+    /* @__PURE__ */ b.jsx("path", { d: "M18 6l-12 12" }),
+    /* @__PURE__ */ b.jsx("path", { d: "M6 6l12 12" })
+  ] }) })
+] }) }), Br = ({ children: e, className: s }) => /* @__PURE__ */ b.jsx("div", { className: S("p-6 mb-4 text-gray-700", s), children: e }), Dr = ({ children: e, className: s, separator: r = !1 }) => /* @__PURE__ */ b.jsx(b.Fragment, { children: /* @__PURE__ */ b.jsx("div", { className: S("p-4 flex justify-end gap-2", { "border-t border-gray-500/50": r }, s), children: e }) }), Gr = {
+  sm: "max-w-sm",
+  md: "max-w-md",
+  lg: "max-w-lg"
+}, qr = ({ isOpen: e, onClose: s, header: r, children: o, separator: n = !1, size: i = "md", className: c }) => {
+  if (!e) return null;
+  const f = Gr[i];
+  return /* @__PURE__ */ b.jsxs("div", { className: "fixed inset-0 z-50 flex items-center justify-center", children: [
+    /* @__PURE__ */ b.jsx("div", { className: "absolute inset-0 bg-black/90 contrast-50" }),
+    /* @__PURE__ */ b.jsxs(
+      "div",
+      {
+        className: S(
+          "relative bg-white rounded-lg shadow-lg z-50 w-full",
+          f,
+          c
+        ),
+        children: [
+          /* @__PURE__ */ b.jsx(Ir, { onClose: s, separator: n, children: r }),
+          o
+        ]
+      }
+    )
+  ] });
+};
 export {
-  Pr as Button,
-  zr as Card,
-  Or as Input,
-  jr as Modal
+  Fr as Button,
+  Yr as Card,
+  $r as CardContent,
+  Wr as CardFooter,
+  Lr as CardHeader,
+  Mr as CardImage,
+  Ur as Input,
+  qr as Modal,
+  Br as ModalContent,
+  Dr as ModalFooter,
+  Ir as ModalHeader
 };

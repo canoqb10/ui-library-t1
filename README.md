@@ -23,6 +23,7 @@ Esta diseñada para entregar una biblioteca de componentes para poder se reutili
 - ts-jest 
 - ESLint 
 - Prettier
+- axios
 
 # Requisitos
 

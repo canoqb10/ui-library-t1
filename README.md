@@ -1,75 +1,158 @@
-# React + TypeScript + Vite
+# Biblioteca de compontens T1
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Esta diseñada para entregar una biblioteca de componentes para poder se reutilizados en cualqueir proyecto
 
-Currently, two official plugins are available:
+# Autor
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Nombre: Jose Alberto Cano Govea
+- Email: juliojacg@hotmail.com
 
-## React Compiler
+# Tecnologías Utilizadas
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- React 
+- TypeScript 
+- Vite 
+- Tailwind CSS
+- class-variance-authority 
+- tailwind-merge
+- clsx
+- Storybook 
+- Jest
+- React Testing Library
+- @testing-library/user-event 
+- ts-jest 
+- ESLint 
+- Prettier
 
-Note: This will impact Vite dev & build performances.
+# Requisitos
 
-## Expanding the ESLint configuration
+- Node.js >= v22.13.1
+- npm >= 10.9.2
+- Git - Para control de versiones
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Navegadores Soportados
+- Chrome >= 90
+- Firefox >= 88
+- Safari >= 14
+- Edge >= 90
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# Pasos para ejecutar  el proyecto
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Instalar las dependencias
+
+```
+  npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Levantar el servidor de la documentación
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+````
+    npm run storybook
+````
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Pasos para compilar y publicar en npm
+
+1. No tener ningun trabajo en progreso.
+2. Compilar la libreria
+ ```
+    npm run build
+ ```
+ 3. Subir version al paquete
+
+ ```
+    npm version patch
+ ```
+
+ 3. Publicar. en el npm registry
+
+ ```
+    npm publish
+ ```
+
+# Pruebas unitarias
+
+1. Ejecutar
+ ```
+    npm test
+ ```
+
+
+# Estructura del Proyecto
+
 ```
+ui-library-t1/
+├── 📁 src/
+│   ├── 📄 index.css                  # Estilos globales
+│   ├── 📄 main.ts                    # Punto de entrada principal
+│   ├── 📁 Button/
+│   │   ├── 📄 Button.tsx             # Componente Button
+│   │   └── 📄 Button.stories.tsx     # Historias de Storybook
+│   ├── 📁 Card/
+│   │   └── 📄 Card.tsx               # Componente Card
+│   ├── 📁 Input/
+│   │   └── 📄 Input.tsx              # Componente Input
+│   ├── 📁 Modal/
+│   │   └── 📄 Modal.tsx              # Componente Modal
+│   ├── 📁 tokens/
+│   │   ├── 📄 index.ts               # Exportaciones de tokens
+│   │   ├── 📄 breakpoints.ts         # Breakpoints responsivos
+│   │   ├── 📄 colors.ts              # Paleta de colores
+│   │   ├── 📄 spacing.ts             # Sistema de espaciado
+│   │   └── 📄 theme.ts               # Configuración del tema
+│   ├── 📁 types/
+│   │   └── 📄 index.ts               # Tipos TypeScript
+│   ├── 📁 utils/
+│   │   └── 📄 index.ts               # Utilidades y helpers
+│   └── 📁 __tests__/
+│       ├── 📄 Button.test.tsx        # Tests del Button (9 tests)
+│       ├── 📄 Card.test.tsx          # Tests del Card (9 tests)
+│       ├── 📄 Input.test.tsx         # Tests del Input (12 tests)
+│       └── 📄 Modal.test.tsx         # Tests del Modal (12 tests)
+├── 📁 __mocks__/
+│   ├── 📄 clsx.js                    # Mock para clsx
+│   ├── 📄 tailwind-merge.js          # Mock para tailwind-merge
+│   └── 📄 class-variance-authority.js # Mock para CVA
+├── 📄 package.json                   # Configuración del proyecto
+├── 📄 tsconfig.json                  # Configuración de TypeScript
+├── 📄 vite.config.ts                 # Configuración de Vite
+├── 📄 tailwind.config.js             # Configuración de Tailwind CSS
+├── 📄 eslint.config.js               # Configuración de ESLint
+├── 📄 jest.config.js                 # Configuración de Jest
+├── 📄 index.html                     # Archivo HTML principal
+└── 📄 README.md                      # Documentación del proyecto
+```
+
+## Componentes Disponibles
+
+### Button
+- Variantes: `primary`, `secondary`, `outline`, `ghost`
+- Tamaños: `sm`, `md`, `lg`
+- Estados: `loading`, `disabled`
+- Cobertura: 9 tests unitarios
+
+### Card
+- Secciones: `CardHeader`, `CardContent`, `CardFooter`, `CardImage`
+- Opciones: `border`, `borderType`, `rounded`, `separator`
+- Cobertura: 9 tests unitarios
+
+###  Input
+- Tipos: `text`, `email`, `password`, `number`
+- Estados: `error`, `success`, `disabled`
+- Validación automática para email
+- Cobertura: 12 tests unitarios
+
+###  Modal
+- Tamaños: `sm`, `md`, `lg`, `xl`
+- Overlay personalizable
+- Gestión de eventos de teclado
+- Cobertura: 12 tests unitarios
+
+## Sistema de Tokens
+
+- Colores: Paleta completa con variantes
+- Espaciado: Sistema consistente de spacing
+- Breakpoints: Configuración responsive
+- Tema: Configuración centralizada
+
+

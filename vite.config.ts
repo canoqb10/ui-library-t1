@@ -4,7 +4,6 @@ import tailwindcss from '@tailwindcss/vite';
 import dts from 'vite-plugin-dts';
 import { resolve } from 'path';
 
-
 export default defineConfig({
   plugins: [
     tailwindcss(),
@@ -43,3 +42,5 @@ export default defineConfig({
     target: 'esnext', 
   },
 })
+
+

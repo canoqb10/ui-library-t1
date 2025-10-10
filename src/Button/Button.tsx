@@ -1,6 +1,6 @@
 
 
-import { forwardRef, ReactNode, Ref, useEffect, type ButtonHTMLAttributes, type FC } from "react";
+import { forwardRef, ReactNode, Ref, useEffect, type ButtonHTMLAttributes } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from '../utils';
 import { useTrackingComponent, Events } from "../hooks/tracking";
@@ -78,8 +78,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, Va
 const PointAnimated = ()=>['.'.repeat(4)].map((item)=> <span className="animate-ping delay-200">{item}</span>);
 const COMPONENT = 'Button';
 
-export const Button: FC<ButtonProps> = forwardRef<HTMLButtonElement, ButtonProps>(
-    ({ children, variant, outline, className, size, full, rounded, disabled, leftIcon, rightIcon, ref, loading, loadingMessage, ...props }: ButtonProps ) => {
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+    ({ children, variant, outline, className, size, full, rounded, disabled, leftIcon, rightIcon, loading, loadingMessage, ...props }, ref) => {
         const trackEvent = useTrackingComponent();
 
          useEffect(() => {

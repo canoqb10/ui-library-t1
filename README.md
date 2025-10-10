@@ -1,4 +1,4 @@
-# Biblioteca de compontens T1
+# Biblioteca de componentes T1
 
 Esta diseñada para entregar una biblioteca de componentes para poder se reutilizados en cualqueir proyecto
 
@@ -50,6 +50,8 @@ Esta diseñada para entregar una biblioteca de componentes para poder se reutili
 ````
     npm run storybook
 ````
+
+Estara activo en [http://localhost:6006](http://localhost:6006) 
 
 # Pasos para compilar y publicar en npm
 

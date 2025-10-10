@@ -50,7 +50,7 @@ function Be() {
         return t.$$typeof === ie ? null : t.displayName || t.name || null;
       if (typeof t == "string") return t;
       switch (t) {
-        case C:
+        case N:
           return "Fragment";
         case q:
           return "Profiler";
@@ -78,7 +78,7 @@ function Be() {
             return t = t.displayName, t || (t = p.displayName || p.name || "", t = t !== "" ? "ForwardRef(" + t + ")" : "ForwardRef"), t;
           case f:
             return p = t.displayName || null, p !== null ? p : e(t.type) || "Memo";
-          case N:
+          case C:
             p = t._payload, t = t._init;
             try {
               return e(t(p));
@@ -108,8 +108,8 @@ function Be() {
       }
     }
     function o(t) {
-      if (t === C) return "<>";
-      if (typeof t == "object" && t !== null && t.$$typeof === N)
+      if (t === N) return "<>";
+      if (typeof t == "object" && t !== null && t.$$typeof === C)
         return "<...>";
       try {
         var p = e(t);
@@ -232,12 +232,12 @@ React keys must be passed directly to JSX without using spread:
       );
     }
     function k(t) {
-      j(t) ? t._store && (t._store.validated = 1) : typeof t == "object" && t !== null && t.$$typeof === N && (t._payload.status === "fulfilled" ? j(t._payload.value) && t._payload.value._store && (t._payload.value._store.validated = 1) : t._store && (t._store.validated = 1));
+      j(t) ? t._store && (t._store.validated = 1) : typeof t == "object" && t !== null && t.$$typeof === C && (t._payload.status === "fulfilled" ? j(t._payload.value) && t._payload.value._store && (t._payload.value._store.validated = 1) : t._store && (t._store.validated = 1));
     }
     function j(t) {
       return typeof t == "object" && t !== null && t.$$typeof === R;
     }
-    var A = We, R = Symbol.for("react.transitional.element"), _ = Symbol.for("react.portal"), C = Symbol.for("react.fragment"), M = Symbol.for("react.strict_mode"), q = Symbol.for("react.profiler"), U = Symbol.for("react.consumer"), F = Symbol.for("react.context"), L = Symbol.for("react.forward_ref"), O = Symbol.for("react.suspense"), B = Symbol.for("react.suspense_list"), f = Symbol.for("react.memo"), N = Symbol.for("react.lazy"), le = Symbol.for("react.activity"), ie = Symbol.for("react.client.reference"), $ = A.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ee = Object.prototype.hasOwnProperty, re = Array.isArray, z = console.createTask ? console.createTask : function() {
+    var A = We, R = Symbol.for("react.transitional.element"), _ = Symbol.for("react.portal"), N = Symbol.for("react.fragment"), M = Symbol.for("react.strict_mode"), q = Symbol.for("react.profiler"), U = Symbol.for("react.consumer"), F = Symbol.for("react.context"), L = Symbol.for("react.forward_ref"), O = Symbol.for("react.suspense"), B = Symbol.for("react.suspense_list"), f = Symbol.for("react.memo"), C = Symbol.for("react.lazy"), le = Symbol.for("react.activity"), ie = Symbol.for("react.client.reference"), $ = A.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ee = Object.prototype.hasOwnProperty, re = Array.isArray, z = console.createTask ? console.createTask : function() {
       return null;
     };
     A = {
@@ -249,7 +249,7 @@ React keys must be passed directly to JSX without using spread:
       A,
       i
     )(), te = z(o(i)), oe = {};
-    ne.Fragment = C, ne.jsx = function(t, p, h) {
+    ne.Fragment = N, ne.jsx = function(t, p, h) {
       var w = 1e4 > $.recentlyCreatedOwnerStacks++;
       return y(
         t,
@@ -304,14 +304,14 @@ const je = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, Ee = Z, qe
   }, {}), m = s == null || (o = s.compoundVariants) === null || o === void 0 ? void 0 : o.reduce((v, y) => {
     let { class: k, className: j, ...A } = y;
     return Object.entries(A).every((R) => {
-      let [_, C] = R;
-      return Array.isArray(C) ? C.includes({
+      let [_, N] = R;
+      return Array.isArray(N) ? N.includes({
         ...i,
         ...u
       }[_]) : {
         ...i,
         ...u
-      }[_] === C;
+      }[_] === N;
     }) ? [
       ...v,
       k,
@@ -501,9 +501,9 @@ const je = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, Ee = Z, qe
       m = y + (m.length > 0 ? " " + m : m);
       continue;
     }
-    let C = !!_, M = o(C ? R.substring(0, _) : R);
+    let N = !!_, M = o(N ? R.substring(0, _) : R);
     if (!M) {
-      if (!C) {
+      if (!N) {
         m = y + (m.length > 0 ? " " + m : m);
         continue;
       }
@@ -511,13 +511,13 @@ const je = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, Ee = Z, qe
         m = y + (m.length > 0 ? " " + m : m);
         continue;
       }
-      C = !1;
+      N = !1;
     }
     const q = i(j).join(":"), U = A ? q + he : q, F = U + M;
     if (c.includes(F))
       continue;
     c.push(F);
-    const L = n(M, C);
+    const L = n(M, N);
     for (let O = 0; O < L.length; ++O) {
       const B = L[O];
       c.push(U + B);
@@ -565,14 +565,14 @@ const E = (e) => {
   // For example, `hsl(0 0% 0%)` would be classified as a length without this check.
   // I could also use lookbehind assertion in `lengthUnitRegex` but that isn't supported widely enough.
   dr.test(e) && !ur.test(e)
-), Ie = () => !1, gr = (e) => mr.test(e), hr = (e) => fr.test(e), xr = (e) => !a(e) && !l(e), vr = (e) => Q(e, Fe, Ie), a = (e) => Me.test(e), D = (e) => Q(e, Le, br), be = (e) => Q(e, jr, g), Ce = (e) => Q(e, Ge, Ie), wr = (e) => Q(e, Ve, hr), ue = (e) => Q(e, $e, gr), l = (e) => Oe.test(e), ae = (e) => K(e, Le), yr = (e) => K(e, Er), Ne = (e) => K(e, Ge), kr = (e) => K(e, Fe), Rr = (e) => K(e, Ve), me = (e) => K(e, $e, !0), Q = (e, s, r) => {
+), Ie = () => !1, gr = (e) => mr.test(e), hr = (e) => fr.test(e), xr = (e) => !a(e) && !l(e), vr = (e) => Q(e, Fe, Ie), a = (e) => Me.test(e), D = (e) => Q(e, Le, br), be = (e) => Q(e, jr, g), Ne = (e) => Q(e, Ge, Ie), wr = (e) => Q(e, Ve, hr), ue = (e) => Q(e, $e, gr), l = (e) => Oe.test(e), ae = (e) => K(e, Le), yr = (e) => K(e, Er), Ce = (e) => K(e, Ge), kr = (e) => K(e, Fe), Rr = (e) => K(e, Ve), me = (e) => K(e, $e, !0), Q = (e, s, r) => {
   const o = Me.exec(e);
   return o ? o[1] ? s(o[1]) : r(o[2]) : !1;
 }, K = (e, s, r = !1) => {
   const o = Oe.exec(e);
   return o ? o[1] ? s(o[1]) : r : !1;
 }, Ge = (e) => e === "position" || e === "percentage", Ve = (e) => e === "image" || e === "url", Fe = (e) => e === "length" || e === "size" || e === "bg-size", Le = (e) => e === "length", jr = (e) => e === "number", Er = (e) => e === "family-name", $e = (e) => e === "shadow", _r = () => {
-  const e = E("color"), s = E("font"), r = E("text"), o = E("font-weight"), n = E("tracking"), i = E("leading"), c = E("breakpoint"), u = E("container"), m = E("spacing"), v = E("radius"), y = E("shadow"), k = E("inset-shadow"), j = E("text-shadow"), A = E("drop-shadow"), R = E("blur"), _ = E("perspective"), C = E("aspect"), M = E("ease"), q = E("animate"), U = () => ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"], F = () => [
+  const e = E("color"), s = E("font"), r = E("text"), o = E("font-weight"), n = E("tracking"), i = E("leading"), c = E("breakpoint"), u = E("container"), m = E("spacing"), v = E("radius"), y = E("shadow"), k = E("inset-shadow"), j = E("text-shadow"), A = E("drop-shadow"), R = E("blur"), _ = E("perspective"), N = E("aspect"), M = E("ease"), q = E("animate"), U = () => ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"], F = () => [
     "center",
     "top",
     "bottom",
@@ -590,9 +590,9 @@ const E = (e) => {
     "bottom-left",
     // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
     "left-bottom"
-  ], L = () => [...F(), l, a], O = () => ["auto", "hidden", "clip", "visible", "scroll"], B = () => ["auto", "contain", "none"], f = () => [l, a, m], N = () => [X, "full", "auto", ...f()], le = () => [Y, "none", "subgrid", l, a], ie = () => ["auto", {
+  ], L = () => [...F(), l, a], O = () => ["auto", "hidden", "clip", "visible", "scroll"], B = () => ["auto", "contain", "none"], f = () => [l, a, m], C = () => [X, "full", "auto", ...f()], le = () => [Y, "none", "subgrid", l, a], ie = () => ["auto", {
     span: ["full", Y, l, a]
-  }, Y, l, a], $ = () => [Y, "auto", l, a], ee = () => ["auto", "min", "max", "fr", l, a], re = () => ["start", "end", "center", "between", "around", "evenly", "stretch", "baseline", "center-safe", "end-safe"], z = () => ["start", "end", "center", "stretch", "center-safe", "end-safe"], T = () => ["auto", ...f()], P = () => [X, "auto", "full", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", ...f()], d = () => [e, l, a], te = () => [...F(), Ne, Ce, {
+  }, Y, l, a], $ = () => [Y, "auto", l, a], ee = () => ["auto", "min", "max", "fr", l, a], re = () => ["start", "end", "center", "between", "around", "evenly", "stretch", "baseline", "center-safe", "end-safe"], z = () => ["start", "end", "center", "stretch", "center-safe", "end-safe"], T = () => ["auto", ...f()], P = () => [X, "auto", "full", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", ...f()], d = () => [e, l, a], te = () => [...F(), Ce, Ne, {
     position: [l, a]
   }], oe = () => ["no-repeat", {
     repeat: ["", "x", "y", "space", "round"]
@@ -606,7 +606,7 @@ const E = (e) => {
     v,
     l,
     a
-  ], w = () => ["", g, ae, D], I = () => ["solid", "dashed", "dotted", "double"], J = () => ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"], x = () => [g, pe, Ne, Ce], G = () => [
+  ], w = () => ["", g, ae, D], I = () => ["solid", "dashed", "dotted", "double"], J = () => ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"], x = () => [g, pe, Ce, Ne], G = () => [
     // Deprecated since Tailwind CSS v4.0.0
     "",
     "none",
@@ -646,7 +646,7 @@ const E = (e) => {
        * @see https://tailwindcss.com/docs/aspect-ratio
        */
       aspect: [{
-        aspect: ["auto", "square", X, a, l, C]
+        aspect: ["auto", "square", X, a, l, N]
       }],
       /**
        * Container
@@ -791,63 +791,63 @@ const E = (e) => {
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       inset: [{
-        inset: N()
+        inset: C()
       }],
       /**
        * Right / Left
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       "inset-x": [{
-        "inset-x": N()
+        "inset-x": C()
       }],
       /**
        * Top / Bottom
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       "inset-y": [{
-        "inset-y": N()
+        "inset-y": C()
       }],
       /**
        * Start
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       start: [{
-        start: N()
+        start: C()
       }],
       /**
        * End
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       end: [{
-        end: N()
+        end: C()
       }],
       /**
        * Top
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       top: [{
-        top: N()
+        top: C()
       }],
       /**
        * Right
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       right: [{
-        right: N()
+        right: C()
       }],
       /**
        * Bottom
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       bottom: [{
-        bottom: N()
+        bottom: C()
       }],
       /**
        * Left
        * @see https://tailwindcss.com/docs/top-right-bottom-left
        */
       left: [{
-        left: N()
+        left: C()
       }],
       /**
        * Visibility
@@ -3045,12 +3045,12 @@ const E = (e) => {
 function S(...e) {
   return Ar(Z(e));
 }
-const Cr = {
+const Nr = {
   default: "bg-gray-500 text-white font-bold hover:bg-gray-500/80",
   primary: "bg-blue-500 text-white font-bold hover:bg-blue-500/80",
   secondary: "bg-green-500 text-white font-bold hover:bg-green-500/80",
   danger: "bg-red-600 text-white font-bold hover:bg-red-600/80"
-}, Nr = {
+}, Cr = {
   basic: "rounded-none",
   sm: "rounded-sm",
   md: "rounded-md",
@@ -3063,11 +3063,11 @@ const Cr = {
   lg: "h-14 px-12 text-lg"
 }, Sr = qe("inline-flex shadow-xs hover:shadow-lg justify-center text-black px-5 py-3 text-sm font-medium", {
   variants: {
-    variant: Cr,
+    variant: Nr,
     outline: {
       true: "border border-input bg-transparent text-slate-600 hover:bg-slate-400 hover:text-white"
     },
-    rounded: Nr,
+    rounded: Cr,
     size: Tr,
     full: {
       true: "w-full"
@@ -3099,7 +3099,6 @@ const Cr = {
     {
       ref: y,
       disabled: u || k,
-      onClick: () => alert("ex"),
       className: S(Sr({ variant: s, outline: r, className: o, size: n, full: i, rounded: c, disabled: u, loading: k })),
       ...A,
       children: [

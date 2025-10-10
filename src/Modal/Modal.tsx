@@ -1,5 +1,8 @@
-import { FC, ReactNode, HTMLAttributes } from 'react';
+import { FC, ReactNode, HTMLAttributes, useEffect, Children } from 'react';
 import { cn } from '../utils';
+import { useTrackingComponent, Events } from "../hooks/tracking";
+ 
+const COMPONENT = 'Modal';
 
 export interface ModalProps extends HTMLAttributes<HTMLDivElement>{
   isOpen: boolean;
@@ -53,8 +56,17 @@ const sizes = {
 } as const;
 
 export const Modal: FC<ModalProps> = ({ isOpen, onClose, header, children, separator=false, size = "md", className }) => {
-  if (!isOpen) return null;
+  const trackEvent = useTrackingComponent(); 
+  useEffect(() => {
+      trackEvent({
+          name: COMPONENT,
+          action: Events.USE,
+          variant: size,
+      });
+  }, []);
 
+  if (!isOpen) return null;
+ 
   const sizeClass = sizes[size];
 
   return (

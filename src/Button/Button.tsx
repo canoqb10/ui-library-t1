@@ -1,9 +1,9 @@
 
 
-import { forwardRef, ReactNode, Ref, type ButtonHTMLAttributes, type FC } from "react";
+import { forwardRef, ReactNode, Ref, useEffect, type ButtonHTMLAttributes, type FC } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from '../utils';
-
+import { useTrackingComponent, Events } from "../hooks/tracking";
 const variants: Record<string,string>  = {
     default: 'bg-gray-500 text-white font-bold hover:bg-gray-500/80',
     primary: 'bg-blue-500 text-white font-bold hover:bg-blue-500/80',
@@ -76,14 +76,53 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, Va
 
 
 const PointAnimated = ()=>['.'.repeat(4)].map((item)=> <span className="animate-ping delay-200">{item}</span>);
+const COMPONENT = 'Button';
 
 export const Button: FC<ButtonProps> = forwardRef<HTMLButtonElement, ButtonProps>(
     ({ children, variant, outline, className, size, full, rounded, disabled, leftIcon, rightIcon, ref, loading, loadingMessage, ...props }: ButtonProps ) => {
+        const trackEvent = useTrackingComponent();
+
+         useEffect(() => {
+            trackEvent({
+                name: COMPONENT,
+                action: Events.USE,
+                variant: variant || 'default',
+            });
+        }, []);
+
+        const handleClick = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+            trackEvent({
+                name: COMPONENT,
+                action: Events.CLICK,
+                variant: variant,
+            });
+            if (props.onClick) {
+                props.onClick(e);
+            }
+            return e;
+        }
+
+        // const handleOver = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+        //     trackEvent({
+        //         name: COMPONENT,
+                // action: Events.HOVER,
+        //         variant: variant,
+        //     });
+        //     if (props.onMouseOver) {
+        //         props.onMouseOver(e);
+        //     }
+        //     return e;
+        // }
+    
+
         return (
             <button
                 ref={ref}
                 disabled={disabled || loading}
                 className={cn(button({  variant, outline, className, size, full, rounded, disabled, loading }))}
+                onClick={handleClick}
+                // onMouseOver={handleOver}
+                // onFocus={handleFocus}
                 {...props}
             >
                 {leftIcon && !loading && (
